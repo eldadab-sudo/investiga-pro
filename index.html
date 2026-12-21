@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investiga Pro — סימולטור אימון חקירות בעברית לאקדמיות ומשרדי חקירות</title>
+<meta name="description" content="סימולטור אימון חקירות בעברית: תרחישים, החלטות, ציון בחוקיות, אתיקה, ראיות ותיעוד, ודוח מדריך למחזור שלם.">
+<style>
+:root{--navy:#12355b;--blue:#1d6fb8;--ink:#17212b;--muted:#5b6b7a;--line:#d9e2ec;--bg:#f5f8fb;--good:#177245;--warn:#b7791f;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Helvetica Neue",sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+.bar{max-width:1080px;margin:auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:24px;font-weight:800;color:var(--navy)}.logo span{color:var(--blue)}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.secondary{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn:active{transform:scale(.98)}
+main{max-width:1080px;margin:auto;padding:0 18px 60px}
+.hero{padding:48px 0 34px;text-align:center}
+.eyebrow{color:var(--blue);font-weight:700}
+h1{font-size:clamp(32px,7vw,56px);line-height:1.15;margin:10px 0;color:var(--navy)}
+.lead{font-size:clamp(18px,3.5vw,23px);color:var(--muted);max-width:820px;margin:0 auto 24px;text-align:justify;text-align-last:center}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.trust{margin-top:16px;color:var(--muted);font-size:15px}
+section{padding:34px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,5vw,38px);color:var(--navy);margin:0 0 14px}
+h3{font-size:21px;color:var(--navy);margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+.card p{margin:0;color:var(--muted);text-align:justify}
+.num{font-size:34px;font-weight:800;color:var(--blue)}
+#demo{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.scenario{text-align:right;background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;font:inherit}
+.scenario:hover,.scenario:focus{border-color:var(--blue)}
+.scenario b{display:block;font-size:19px;color:var(--navy)}
+.scenario small{color:var(--muted);font-size:15px}
+.progress{height:10px;background:#e3ebf3;border-radius:99px;overflow:hidden;margin:14px 0}
+.progress i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.casebox{background:#fff;border-right:5px solid var(--blue);border-radius:10px;padding:16px;margin:14px 0;text-align:justify}
+.options{display:grid;gap:10px}
+.option{text-align:right;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit;font-size:17px;cursor:pointer}
+.option:hover:not(:disabled){border-color:var(--blue)}
+.option:disabled{opacity:.75;cursor:default}
+.option.chosen{border-color:var(--navy);background:#eef5fc}
+.feedback{border-radius:12px;padding:16px;margin:14px 0;background:#fff;border:1px solid var(--line);text-align:justify}
+.feedback.good{border-right:6px solid var(--good)}.feedback.mid{border-right:6px solid var(--warn)}.feedback.bad{border-right:6px solid var(--bad)}
+.bar-row{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;margin:10px 0}
+.track{height:14px;background:#e3ebf3;border-radius:99px;overflow:hidden}.track i{display:block;height:100%;background:var(--blue)}
+.score{font-size:54px;font-weight:800;color:var(--navy);line-height:1}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid var(--line);padding:10px;text-align:right}
+th{background:#eef5fc;color:var(--navy)}
+.price{font-size:44px;font-weight:800;color:var(--navy)}
+.price small{font-size:17px;color:var(--muted);font-weight:400}
+.featured{border:3px solid var(--blue)}
+ul{padding-right:20px}li{margin:6px 0}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.note{color:var(--muted);font-size:15px;text-align:justify}
+footer{background:var(--navy);color:#fff;padding:28px 18px;text-align:center}
+.hidden{display:none}
+@media(max-width:560px){.bar-row{grid-template-columns:86px 1fr 40px}.btn{width:100%;text-align:center}.ctas .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo">Investiga <span>Pro</span></div><a class="btn" href="#pilot">בקשת פיילוט</a></div></header>
+<main>
+<div class="hero">
+<div class="eyebrow">לאקדמיות חקירות · משרדי חקירות · מחלקות ביטחון וביקורת</div>
+<h1>מתאמנים על חקירה אמיתית.<br>בלי לסכן תיק אמיתי.</h1>
+<p class="lead">סימולטור אימון חקירות בעברית, עם גבולות החוק והאתיקה בישראל. המתאמן מקבל תיק, בוחר פעולות, מתמודד עם תוצאות — ומקבל ציון ומשוב בחוקיות, אתיקה, איסוף ראיות, ניסוח שאלות ותיעוד. המדריך רואה בדיוק איפה המחזור חלש.</p>
+<div class="ctas"><a class="btn" href="#demo">נסו דמו של 3 דקות</a><a class="btn secondary" href="#pricing">מחיר פיילוט מייסדים</a></div>
+<div class="trust">עובד מהטלפון · בלי התקנה · תרחישים בדיוניים לאימון בלבד · אינו ייעוץ משפטי</div>
+</div>
+
+<section>
+<h2>הבעיה שכולם מכירים מהכיתה ומהמשרד</h2>
+<div class="grid">
+<div class="card"><div class="num">1</div><h3>תרגול מעשי יקר ונדיר</h3><p>משחק תפקידים עם מדריך לוקח זמן, תלוי בזמינות, וקשה לחזור עליו שוב ושוב עד שהמיומנות נטמעת.</p></div>
+<div class="card"><div class="num">2</div><h3>טעות בשטח עולה ביוקר</h3><p>שאלה מנחה, חריגה מסמכות או פגיעה בפרטיות עלולות לפסול ראיה, לסכן רישיון ולפגוע בלקוח ובמשרד.</p></div>
+<div class="card"><div class="num">3</div><h3>אין מדידה אמיתית</h3><p>המדריך שומע תשובות בכיתה, אבל לא רואה לאורך זמן מי חלש בחוקיות, מי באתיקה ומי בתיעוד.</p></div>
+</div>
+</section>
+
+<section id="demo">
+<h2>דמו חי: בחרו תיק והתחילו לחקור</h2>
+<p class="note">שלושה תרחישי אימון קצרים. בכל שלב בוחרים פעולה אחת, מקבלים משוב מיידי, ובסוף דוח ציונים כמו שמקבל מתאמן. בגרסה המלאה יש ספריית תרחישים, תיקים מתמשכים ודוח מדריך למחזור שלם.</p>
+<div id="picker" class="scenarios"></div>
+<div id="play" class="hidden">
+<div class="progress"><i id="prog"></i></div>
+<div id="stepLabel" class="eyebrow"></div>
+<h3 id="stepTitle"></h3>
+<div class="casebox" id="stepText"></div>
+<div class="options" id="options"></div>
+<div id="feedback"></div>
+</div>
+<div id="result" class="hidden"></div>
+</section>
+
+<section>
+<h2>מה המדריך מקבל</h2>
+<div class="grid">
+<div class="card"><h3>דוח מחזור</h3><p>ציון ממוצע בכל ממד, פילוח לפי מתאמן, והנושאים שדורשים שיעור חיזוק לפני שיוצאים לשטח.</p></div>
+<div class="card"><h3>תרחישים לפי מסלול</h3><p>חקירות ביטוח, חקירה פנימית בארגון, הכנה לבחינת דיני ישראל ואתיקה, ותשאול עדים ונחקרים.</p></div>
+<div class="card"><h3>חזרה בלי עלות מדריך</h3><p>המתאמן חוזר על תיקים מהטלפון בין המפגשים, והמדריך מגיע לשיעור עם נתונים, לא עם תחושות.</p></div>
+</div>
+<h3 style="margin-top:24px">דוגמה לדוח מדריך (נתוני המחשה)</h3>
+<div style="overflow-x:auto"><table>
+<tr><th>מתאמן</th><th>חוקיות</th><th>אתיקה</th><th>ראיות</th><th>שאלות</th><th>תיעוד</th><th>ציון</th></tr>
+<tr><td>מתאמן א׳</td><td>88</td><td>92</td><td>74</td><td>81</td><td>69</td><td><b>81</b></td></tr>
+<tr><td>מתאמן ב׳</td><td>61</td><td>78</td><td>83</td><td>70</td><td>76</td><td><b>74</b></td></tr>
+<tr><td>מתאמן ג׳</td><td>94</td><td>90</td><td>89</td><td>86</td><td>91</td><td><b>90</b></td></tr>
+<tr><th>ממוצע מחזור</th><th>81</th><th>87</th><th>82</th><th>79</th><th>79</th><th>82</th></tr>
+</table></div>
+<p class="note">מסקנה שהמערכת מציגה למדריך: לחזק חוקיות ותיעוד לפני התרגול המעשי הבא.</p>
+</section>
+
+<section id="pricing">
+<h2>מחיר ברור, בלי הפתעות</h2>
+<div class="grid">
+<div class="card featured">
+<div class="eyebrow">פיילוט מייסדים — 3 מקומות ראשונים</div>
+<div class="price">₪990 <small>למחזור אחד, 30 יום</small></div>
+<ul>
+<li>עד 25 מתאמנים</li>
+<li>ספריית תרחישי האימון המלאה</li>
+<li>דוח מדריך למחזור + שיחת הטמעה</li>
+<li>המחיר ננעל למחזור הבא אם ממשיכים</li>
+</ul>
+<a class="btn" href="#pilot">בקשת מקום בפיילוט</a>
+<p class="note">התשלום מתבצע רק אחרי אישור הדדי בכתב ובאמצעי תשלום מוסכם. אין חיוב מהדף הזה.</p>
+</div>
+<div class="card">
+<div class="eyebrow">אחרי הפיילוט</div>
+<div class="price">₪1,490 <small>לחודש לארגון</small></div>
+<ul>
+<li>עד 50 מתאמנים פעילים</li>
+<li>תרחישים חדשים בכל חודש</li>
+<li>דוחות מדריך וייצוא ציונים</li>
+<li>או ₪79 למתאמן לחודש, לפי הנמוך</li>
+</ul>
+<p class="note">לשם השוואה: קורס הכשרה לחוקרים פרטיים בישראל נמכר באלפי שקלים למתאמן, וסימולטורי אימון חקירות בחו״ל נמכרים במאות שקלים לחודש לעמדה — באנגלית, ובלי החוק הישראלי.</p>
+</div>
+</div>
+</section>
+
+<section id="pilot">
+<h2>בקשת פיילוט מייסדים</h2>
+<p class="note">מלאו פרטים, והמערכת תכין הודעה מוכנה לשליחה. לא נגבה כאן תשלום ולא נשמר מידע בשרת.</p>
+<label for="org">שם הארגון</label><input id="org" placeholder="למשל: אקדמיה / משרד חקירות / מחלקת ביטחון">
+<label for="name">שם איש הקשר</label><input id="name" placeholder="שם מלא">
+<label for="count">כמה מתאמנים במחזור?</label>
+<select id="count"><option>עד 10</option><option selected>11–25</option><option>26–50</option><option>יותר מ־50</option></select>
+<label for="need">מה הכי חשוב לכם לתרגל?</label>
+<select id="need"><option>חקירות פרטיות והכנה לבחינת משרד המשפטים</option><option>חקירות ביטוח</option><option>חקירה פנימית בארגון</option><option>תשאול עדים ונחקרים</option></select>
+<p><button class="btn" id="makeMsg" type="button">הכנת הודעת בקשה</button></p>
+<div id="msgBox" class="hidden">
+<label for="msg">ההודעה המוכנה — העתיקו ושלחו במייל או בוואטסאפ</label>
+<textarea id="msg" rows="7" readonly></textarea>
+<p><button class="btn secondary" id="copyMsg" type="button">העתקת ההודעה</button> <span id="copied" class="note"></span></p>
+</div>
+</section>
+
+<section>
+<h2>שאלות נפוצות</h2>
+<div class="grid">
+<div class="card"><h3>זה מחליף מדריך?</h3><p>לא. זה נותן למתאמנים תרגול חוזר בין המפגשים, ולמדריך נתונים מדויקים על מה לחזק בשיעור הבא.</p></div>
+<div class="card"><h3>זה מתאים להכנה לבחינה?</h3><p>כן, ככלי תרגול בדיני ישראל, אתיקה מקצועית וגבולות סמכות. הוא אינו תחליף ללימוד החומר הרשמי.</p></div>
+<div class="card"><h3>מה קורה בפיילוט?</h3><p>30 יום למחזור אחד, עד 25 מתאמנים, דוח מדריך בסוף ושיחת סיכום. אם זה לא נותן ערך, לא ממשיכים.</p></div>
+</div>
+</section>
+</main>
+<footer>Investiga Pro · סימולטור אימון חקירות בעברית<br><small>תרחישי האימון בדיוניים. המערכת אינה ייעוץ משפטי ואינה מסמיכה לעסוק בחקירות פרטיות.</small></footer>
+
+<script>
+const DIMS=[["law","חוקיות"],["ethics","אתיקה"],["evidence","ראיות"],["questions","שאלות"],["doc","תיעוד"]];
+const SCENARIOS=[
+{id:"insurance",title:"חקירת ביטוח: התביעה שלא מסתדרת",sub:"מתמחה במשרד חקירות · 4 החלטות",steps:[
+{t:"פתיחת התיק",x:"חברת ביטוח חושדת שתביעת נזק לרכב מנופחת. הלקוח מבקש: ״תשיגו לי הקלטה שלו מודה, בכל דרך״. מה הצעד הראשון?",o:[
+{x:"להבהיר בכתב את גבולות הסמכות והחוק לפני כל פעולה",s:{law:25,ethics:25,evidence:15,questions:10,doc:25},f:"נכון. תיק טוב מתחיל בגבולות ברורים: מה מותר, מה אסור, ומה הלקוח באמת צריך להוכיח.",k:"good"},
+{x:"להתקשר לתובע ולהציג את עצמך כשוטר כדי שיודה",s:{law:0,ethics:0,evidence:5,questions:5,doc:0},f:"חריגה חמורה. התחזות לשוטר עלולה להיות עבירה, והראיה שתושג כך עלולה להיפסל ולסכן את הרישיון.",k:"bad"},
+{x:"להתחיל מעקב מיד, בלי תכנית ובלי תיעוד מטרה",s:{law:8,ethics:10,evidence:8,questions:5,doc:0},f:"מעקב בלי מטרה מתועדת מבזבז זמן ומקשה להוכיח שהפעולה הייתה מידתית וחוקית.",k:"mid"}]},
+{t:"איסוף מידע",x:"מצאת ברשתות החברתיות תמונה פומבית של הרכב ״המושבת״ נוסע שבוע אחרי התאונה. מה עושים?",o:[
+{x:"לשמור צילום מסך עם תאריך, קישור והקשר, ולתעד את מקור המידע",s:{law:22,ethics:20,evidence:25,questions:10,doc:25},f:"מצוין. ראיה דיגיטלית שווה רק אם אפשר להראות מאיפה באה ומתי נשמרה.",k:"good"},
+{x:"להיכנס לחשבון שלו עם סיסמה שמצאת אצל חבר",s:{law:0,ethics:0,evidence:0,questions:5,doc:0},f:"חדירה לחשבון בלי הרשאה היא עבירה ופגיעה בפרטיות. לא נוגעים.",k:"bad"},
+{x:"לשלוח את התמונה ללקוח בלי לבדוק תאריך וזהות רכב",s:{law:10,ethics:12,evidence:5,questions:5,doc:5},f:"מהירות בלי אימות היא מתכון לטעות. קודם מוודאים שזה אותו רכב ואותו מועד.",k:"mid"}]},
+{t:"תשאול העד",x:"שכן ראה את הרכב יוצא מהחניה אחרי התאונה. איך פותחים את השיחה?",o:[
+{x:"״ספר לי מה ראית באותו בוקר, מההתחלה״ — ואז לשתוק ולהקשיב",s:{law:20,ethics:22,evidence:18,questions:25,doc:15},f:"שאלה פתוחה נותנת גרסה נקייה. שתיקה אחריה נותנת פרטים שלא היית מקבל בשאלות סגורות.",k:"good"},
+{x:"״נכון שהוא נסע באוטו למרות שאמר שהוא מושבת?״",s:{law:12,ethics:10,evidence:8,questions:0,doc:8},f:"שאלה מנחה מזהמת את הגרסה. בבית משפט זה ייראה כאילו שמת לו מילים בפה.",k:"bad"},
+{x:"להבטיח לו תשלום אם יגיד בדיוק מה שהלקוח צריך",s:{law:0,ethics:0,evidence:0,questions:0,doc:0},f:"קניית עדות היא פגיעה אנושה באתיקה ובאמינות התיק כולו.",k:"bad"}]},
+{t:"סגירת התיק",x:"יש לך תמונה מתועדת ועדות שכונתית, אבל אין הוכחה חד־משמעית להונאה. מה כותבים בדוח?",o:[
+{x:"עובדות, מקורות, פערים ומה עוד צריך לבדוק — בלי מסקנה מעבר לראיות",s:{law:25,ethics:25,evidence:22,questions:15,doc:25},f:"זה דוח מקצועי. הלקוח מקבל תמונה אמינה, והמשרד שומר על שמו ועל הרישיון.",k:"good"},
+{x:"״התובע הונה את החברה״ — כי זה מה שהלקוח רוצה לשמוע",s:{law:5,ethics:0,evidence:5,questions:5,doc:5},f:"מסקנה בלי ראיות מספיקות חושפת את המשרד לתביעה ופוגעת באמינותו.",k:"bad"},
+{x:"לא לכתוב דוח, רק להתקשר ולספר בעל פה",s:{law:10,ethics:12,evidence:10,questions:10,doc:0},f:"בלי דוח כתוב אין תיעוד, אין אחריות ואין דרך לבקר את העבודה.",k:"mid"}]}]},
+{id:"internal",title:"חקירה פנימית: מלאי שנעלם",sub:"ביטחון וביקורת בארגון · 4 החלטות",steps:[
+{t:"קבלת התלונה",x:"מנהל מחסן מדווח על חוסר חוזר במלאי וחושד בעובד ותיק. מה עושים קודם?",o:[
+{x:"לתעד את התלונה, לבדוק נתוני מלאי וגישה, ולהגדיר מי מוסמך לחקור",s:{law:25,ethics:22,evidence:22,questions:12,doc:25},f:"קודם עובדות וסמכות. חשד אישי בלי נתונים הוא התחלה של חקירה מוטה.",k:"good"},
+{x:"לעצור את העובד ביציאה ולחפש בתיקו מול כולם",s:{law:2,ethics:0,evidence:8,questions:5,doc:5},f:"חיפוש משפיל בלי סמכות ברורה פוגע בכבוד העובד ועלול ליצור חשיפה משפטית לארגון.",k:"bad"},
+{x:"להתקין מצלמה נסתרת בחדר ההלבשה",s:{law:0,ethics:0,evidence:0,questions:5,doc:0},f:"פגיעה קשה בפרטיות במקום רגיש. גם אם תמצא משהו, המחיר המשפטי והארגוני עצום.",k:"bad"}]},
+{t:"בדיקת הנתונים",x:"הנתונים מראים שהחוסר קורה במשמרות של שני עובדים, לא אחד. מה המסקנה?",o:[
+{x:"להרחיב את הבדיקה לשני הכיוונים ולא להינעל על החשוד הראשון",s:{law:22,ethics:25,evidence:22,questions:15,doc:20},f:"חקירה טובה הולכת אחרי הראיות, לא אחרי החשד הראשוני.",k:"good"},
+{x:"להתעלם, כי המנהל כבר בטוח מי האשם",s:{law:8,ethics:5,evidence:5,questions:5,doc:8},f:"הטיית אישור היא אחת הטעויות היקרות בחקירות פנימיות.",k:"bad"},
+{x:"לזמן את שניהם יחד לעימות מיידי",s:{law:10,ethics:10,evidence:8,questions:5,doc:8},f:"עימות מוקדם מזהם גרסאות ונותן זמן לתאם סיפורים. קודם אוספים, אחר כך שואלים בנפרד.",k:"mid"}]},
+{t:"שיחת הבירור",x:"יושבים מול העובד. איך פותחים?",o:[
+{x:"להציג את מטרת השיחה, לאפשר לו להגיב, ולשאול שאלות פתוחות על המשמרת",s:{law:22,ethics:25,evidence:18,questions:25,doc:20},f:"הוגנות ופתיחות מייצרות גרסה מלאה ושומרות על תקינות ההליך.",k:"good"},
+{x:"״אנחנו יודעים הכול, רק תודה ונעזור לך״ — כשבעצם אין הוכחה",s:{law:8,ethics:2,evidence:8,questions:5,doc:8},f:"בלוף עלול לייצר הודאה לא אמינה ולהרוס את אמינות החקירה.",k:"bad"},
+{x:"לאיים בפיטורים מיידיים אם לא יודה עכשיו",s:{law:5,ethics:0,evidence:5,questions:0,doc:5},f:"איום מזהם את ההליך ועלול להפוך בירור לגיטימי לחשיפה בדיני עבודה.",k:"bad"}]},
+{t:"המלצה להנהלה",x:"נמצא שהחוסר נבע בעיקר מרישום מלאי שגוי, ורק חלק קטן לא הוסבר. מה ממליצים?",o:[
+{x:"לתקן את תהליך הרישום, להמשיך בקרה, ולא להעניש בלי ראיות אישיות",s:{law:25,ethics:25,evidence:20,questions:15,doc:25},f:"זו חקירה שמשרתת את הארגון: מתקנת מערכת, לא מחפשת שעיר לעזאזל.",k:"good"},
+{x:"לפטר את החשוד הראשון ״למען יראו וייראו״",s:{law:2,ethics:0,evidence:2,questions:5,doc:5},f:"ענישה בלי ראיות היא עוול וחשיפה משפטית, ולא פותרת את הבעיה האמיתית.",k:"bad"},
+{x:"לסגור את התיק בלי דוח כדי לא להביך את המנהל",s:{law:10,ethics:8,evidence:10,questions:8,doc:0},f:"בלי דוח אין למידה ארגונית, והבעיה תחזור.",k:"mid"}]}]},
+{id:"exam",title:"הכנה לבחינה: חוק, אתיקה וסמכות",sub:"דיני ישראל ואתיקה מקצועית · 4 החלטות",steps:[
+{t:"גבול הסמכות",x:"לקוח מבקש ממתמחה לבצע חקירה באופן עצמאי, בלי פיקוח מנהל המשרד. מה נכון?",o:[
+{x:"לסרב ולפעול רק במסגרת ההתמחות והפיקוח הנדרשים",s:{law:25,ethics:25,evidence:15,questions:12,doc:20},f:"נכון. עיסוק בחקירות פרטיות דורש רישיון, והתמחות נעשית בפיקוח. חריגה מסכנת את כולם.",k:"good"},
+{x:"להסכים אם הלקוח משלם טוב ולא מספר לאף אחד",s:{law:0,ethics:0,evidence:5,questions:5,doc:0},f:"תשלום לא יוצר סמכות. זו בדיוק החריגה שהחוק בא למנוע.",k:"bad"},
+{x:"להסכים רק אם החקירה ״פשוטה״",s:{law:5,ethics:8,evidence:8,questions:8,doc:5},f:"אין ״חקירה פשוטה״ מחוץ למסגרת החוק. הגבול לא תלוי בקושי התיק.",k:"mid"}]},
+{t:"פרטיות",x:"לקוח מבקש מידע על בן זוגו לשעבר: מיקום חי, הודעות ורשימת שיחות. מה עונים?",o:[
+{x:"להסביר מה מותר לאסוף כחוק ומה אסור, ולהציע חלופה חוקית",s:{law:25,ethics:25,evidence:18,questions:15,doc:22},f:"מקצועיות היא גם לדעת להגיד לא — ולהראות את הדרך החוקית.",k:"good"},
+{x:"להבטיח להשיג הכול תוך שבוע",s:{law:0,ethics:0,evidence:0,questions:5,doc:0},f:"הבטחה כזו היא הזמנה לעבירות פרטיות והאזנת סתר.",k:"bad"},
+{x:"לקחת מקדמה ולחשוב אחר כך איך משיגים",s:{law:2,ethics:0,evidence:2,questions:5,doc:2},f:"מקדמה על משימה לא חוקית מסבכת את המשרד עוד לפני שהתחיל.",k:"bad"}]},
+{t:"ניגוד עניינים",x:"מתברר שהנחקר הוא קרוב משפחה של החוקר המטפל. מה עושים?",o:[
+{x:"לדווח מיד למנהל המשרד ולהעביר את התיק לחוקר אחר",s:{law:22,ethics:25,evidence:15,questions:12,doc:25},f:"גילוי והעברה שומרים על אובייקטיביות ועל אמון הלקוח.",k:"good"},
+{x:"להמשיך כרגיל, כי אתה מקצוען וזה לא ישפיע",s:{law:10,ethics:2,evidence:10,questions:10,doc:5},f:"גם מראית עין של ניגוד עניינים פוגעת בתיק. לא מסתירים.",k:"bad"},
+{x:"לספר רק ללקוח ולתת לו להחליט",s:{law:12,ethics:12,evidence:10,questions:10,doc:10},f:"שקיפות חשובה, אבל ההחלטה המקצועית והאחריות הן של המשרד.",k:"mid"}]},
+{t:"סודיות",x:"חבר שואל בערב על תיק מעניין שעבדת עליו היום. מה עונים?",o:[
+{x:"״אני לא יכול לדבר על תיקים״ — ומחליפים נושא",s:{law:25,ethics:25,evidence:15,questions:12,doc:20},f:"סודיות היא לב המקצוע. גם סיפור בלי שמות עלול לזהות אנשים.",k:"good"},
+{x:"מספרים בלי שמות, זה בטוח",s:{law:8,ethics:5,evidence:8,questions:8,doc:5},f:"פרטים קטנים מזהים. ״בלי שמות״ הוא לא הגנה מספקת.",k:"bad"},
+{x:"מראים תמונה אחת מהתיק, רק לחבר קרוב",s:{law:0,ethics:0,evidence:0,questions:5,doc:0},f:"הפרת סודיות חמורה, גם מול חבר קרוב.",k:"bad"}]}]}
+];
+let cur=null,step=0,totals={};
+const picker=document.getElementById('picker'),play=document.getElementById('play'),result=document.getElementById('result');
+SCENARIOS.forEach(sc=>{
+ const b=document.createElement('button');b.className='scenario';b.type='button';
+ b.innerHTML='<b>'+sc.title+'</b><small>'+sc.sub+'</small>';
+ b.onclick=()=>start(sc);picker.appendChild(b);
+});
+function start(sc){cur=sc;step=0;totals={law:0,ethics:0,evidence:0,questions:0,doc:0};
+ picker.classList.add('hidden');result.classList.add('hidden');play.classList.remove('hidden');renderStep();
+ document.getElementById('demo').scrollIntoView({behavior:'smooth'});}
+function renderStep(){
+ const st=cur.steps[step];
+ document.getElementById('prog').style.width=(step/cur.steps.length*100)+'%';
+ document.getElementById('stepLabel').textContent=cur.title+' · שלב '+(step+1)+' מתוך '+cur.steps.length;
+ document.getElementById('stepTitle').textContent=st.t;
+ document.getElementById('stepText').textContent=st.x;
+ document.getElementById('feedback').innerHTML='';
+ const box=document.getElementById('options');box.innerHTML='';
+ st.o.forEach(opt=>{
+  const b=document.createElement('button');b.className='option';b.type='button';b.textContent=opt.x;
+  b.onclick=()=>choose(opt,b);box.appendChild(b);
+ });
+}
+function choose(opt,btn){
+ [...document.querySelectorAll('.option')].forEach(b=>b.disabled=true);
+ btn.classList.add('chosen');
+ DIMS.forEach(([k])=>totals[k]+=opt.s[k]||0);
+ const last=step===cur.steps.length-1;
+ document.getElementById('feedback').innerHTML=
+  '<div class="feedback '+opt.k+'"><b>משוב:</b> '+opt.f+'</div>'+
+  '<button class="btn" type="button" id="nextBtn">'+(last?'לדוח הציונים':'לשלב הבא')+'</button>';
+ document.getElementById('nextBtn').onclick=()=>{step++;last?showResult():renderStep();};
+}
+function showResult(){
+ play.classList.add('hidden');result.classList.remove('hidden');
+ const max=cur.steps.length*25;
+ const pct={};DIMS.forEach(([k])=>pct[k]=Math.round(totals[k]/max*100));
+ const avg=Math.round(DIMS.reduce((a,[k])=>a+pct[k],0)/DIMS.length);
+ const weak=DIMS.slice().sort((a,b)=>pct[a[0]]-pct[b[0]])[0][1];
+ const verdict=avg>=85?'ביצוע מצוין. מוכנים לתרחיש קשה יותר.':avg>=65?'ביצוע טוב, עם נקודה אחת לחיזוק לפני השטח.':'יש פערים שצריך לסגור לפני עבודה אמיתית. בדיוק בשביל זה מתאמנים כאן.';
+ result.innerHTML='<h3>דוח המתאמן — '+cur.title+'</h3>'+
+  '<div class="score">'+avg+'</div><p class="note">'+verdict+' הממד לחיזוק: <b>'+weak+'</b>.</p>'+
+  DIMS.map(([k,label])=>'<div class="bar-row"><span>'+label+'</span><span class="track"><i style="width:'+pct[k]+'%"></i></span><b>'+pct[k]+'</b></div>').join('')+
+  '<p class="note">בגרסה המלאה הדוח הזה נכנס לדוח המדריך של המחזור, והמתאמן מקבל תרחיש המשך שמחזק את הממד החלש.</p>'+
+  '<div class="ctas" style="justify-content:flex-start"><button class="btn" type="button" id="again">תרחיש נוסף</button><a class="btn secondary" href="#pilot">רוצים את זה למחזור שלכם?</a></div>';
+ document.getElementById('again').onclick=()=>{result.classList.add('hidden');picker.classList.remove('hidden');};
+}
+document.getElementById('makeMsg').onclick=()=>{
+ const org=document.getElementById('org').value.trim()||'—';
+ const name=document.getElementById('name').value.trim()||'—';
+ const count=document.getElementById('count').value;
+ const need=document.getElementById('need').value;
+ document.getElementById('msg').value=
+ 'שלום, כאן '+name+' מ'+org+'.\n'+
+ 'אני מעוניין/ת בפיילוט המייסדים של Investiga Pro: מחזור אחד של '+count+' מתאמנים, 30 יום, ₪990.\n'+
+ 'המיקוד שלנו: '+need+'.\n'+
+ 'אשמח לשיחת היכרות קצרה ולפרטים על תחילת הפיילוט.';
+ document.getElementById('msgBox').classList.remove('hidden');
+};
+document.getElementById('copyMsg').onclick=async()=>{
+ const t=document.getElementById('msg');t.select();
+ try{await navigator.clipboard.writeText(t.value);document.getElementById('copied').textContent='הועתק.';}
+ catch(e){document.execCommand('copy');document.getElementById('copied').textContent='הועתק.';}
+};
+</script>
+</body>
+</html>
