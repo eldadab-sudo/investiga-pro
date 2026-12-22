@@ -653,24 +653,40 @@ function printCertificate(){
  '<script>window.onload=function(){window.print()}<\/script></body></html>');
  w.document.close();
 }
-$('makeMsg').onclick=()=>{
- const org=$('org').value.trim()||'—';
- const name=$('name').value.trim()||'—';
+function buildPilotMessage(){
+ const org=$('org').value.trim();
+ const name=$('name').value.trim();
  const count=$('count').value;
  const need=$('need').value;
  const body=bodyById(bodySelect.value).name;
  const big=(count==='26–50'||count==='יותר מ־50');
- $('msg').value='שלום, כאן '+name+' מ'+org+'.\n'+
+ const intro=(name||org)
+  ? 'שלום, כאן '+(name||'איש/אשת קשר')+(org?' מ'+org:'')+'.\n'
+  : 'שלום,\n';
+ return intro+
  (big
   ? 'אני מעוניין/ת בפיילוט המייסדים של Investiga Pro למחזור של '+count+' מתאמנים. ידוע לי שהפיילוט ב־₪990 הוא לעד 25 מתאמנים, ואשמח להצעת מחיר למחזור גדול יותר.\n'
   : 'אני מעוניין/ת בפיילוט המייסדים של Investiga Pro: מחזור אחד של '+count+' מתאמנים, 30 יום, ₪990.\n')+
  'הגוף והמיקוד שלנו: '+body+' · '+need+'.\n'+
  'אשמח לשיחת היכרות קצרה ולפרטים על תחילת הפיילוט.';
- $('sendMsg').href='mailto:eldadab@gmail.com?subject='+encodeURIComponent('בקשת פיילוט מייסדים — Investiga Pro')+'&body='+encodeURIComponent($('msg').value);
- $('sendWa').href='https://wa.me/?text='+encodeURIComponent($('msg').value);
+}
+function updateSendLinks(){
+ const text=buildPilotMessage();
+ $('msg').value=text;
+ $('sendMsg').href='mailto:eldadab@gmail.com?subject='+encodeURIComponent('בקשת פיילוט מייסדים — Investiga Pro')+'&body='+encodeURIComponent(text);
+ $('sendWa').href='https://wa.me/?text='+encodeURIComponent(text);
+}
+['org','name','count','need','bodySelect'].forEach(id=>{
+ $(id).addEventListener('input',updateSendLinks);
+ $(id).addEventListener('change',updateSendLinks);
+});
+updateSendLinks();
+$('makeMsg').onclick=()=>{
+ updateSendLinks();
  $('msgBox').classList.remove('hidden');
 };
 $('copyMsg').onclick=async()=>{
+ updateSendLinks();
  const t=$('msg');t.select();
  try{await navigator.clipboard.writeText(t.value);$('copied').textContent='הועתק.';}
  catch(e){document.execCommand('copy');$('copied').textContent='הועתק.';}
