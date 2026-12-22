@@ -307,9 +307,13 @@ footer small{color:var(--silver2)}
 <select id="need"><option>חקירות פרטיות והכנה לבחינת משרד המשפטים</option><option>חקירות ביטוח</option><option>בירור פנימי בארגון וביקורת פנימית</option><option>חקירה לפי סמכויות גוף אכיפה</option><option>תשאול עדים ונחקרים</option></select>
 <p><button class="btn gold" id="makeMsg" type="button">הכנת הודעת בקשה</button></p>
 <div id="msgBox" class="hidden">
-<label for="msg">ההודעה המוכנה — העתיקו ושלחו במייל או בוואטסאפ</label>
+<label for="msg">ההודעה המוכנה — שלחו ישירות מהדף</label>
 <textarea id="msg" rows="7" readonly></textarea>
-<p><button class="btn secondary" id="copyMsg" type="button">העתקת ההודעה</button> <span id="copied" class="note"></span></p>
+<p style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+<a class="btn" id="sendWa" href="https://wa.me/?text=" target="_blank" rel="noopener" style="background:#25d366;border-color:#1da851;color:#06351a;gap:9px"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg> שליחה בוואטסאפ</a>
+<a class="btn gold" id="sendMsg" href="mailto:eldadab@gmail.com" style="gap:9px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> שליחה במייל</a>
+<button class="btn secondary" id="copyMsg" type="button">העתקת ההודעה</button> <span id="copied" class="note"></span></p>
+<p class="note">בוואטסאפ תבחרו למי לשלוח; במייל הבקשה נשלחת אל eldadab@gmail.com. לא נגבה תשלום מהדף.</p>
 </div>
 </section>
 
@@ -653,10 +657,15 @@ $('makeMsg').onclick=()=>{
  const count=$('count').value;
  const need=$('need').value;
  const body=bodyById(bodySelect.value).name;
+ const big=(count==='26–50'||count==='יותר מ־50');
  $('msg').value='שלום, כאן '+name+' מ'+org+'.\n'+
- 'אני מעוניין/ת בפיילוט המייסדים של Investiga Pro: מחזור אחד של '+count+' מתאמנים, 30 יום, ₪990.\n'+
+ (big
+  ? 'אני מעוניין/ת בפיילוט המייסדים של Investiga Pro למחזור של '+count+' מתאמנים. ידוע לי שהפיילוט ב־₪990 הוא לעד 25 מתאמנים, ואשמח להצעת מחיר למחזור גדול יותר.\n'
+  : 'אני מעוניין/ת בפיילוט המייסדים של Investiga Pro: מחזור אחד של '+count+' מתאמנים, 30 יום, ₪990.\n')+
  'הגוף והמיקוד שלנו: '+body+' · '+need+'.\n'+
  'אשמח לשיחת היכרות קצרה ולפרטים על תחילת הפיילוט.';
+ $('sendMsg').href='mailto:eldadab@gmail.com?subject='+encodeURIComponent('בקשת פיילוט מייסדים — Investiga Pro')+'&body='+encodeURIComponent($('msg').value);
+ $('sendWa').href='https://wa.me/?text='+encodeURIComponent($('msg').value);
  $('msgBox').classList.remove('hidden');
 };
 $('copyMsg').onclick=async()=>{
