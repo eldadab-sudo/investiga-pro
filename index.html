@@ -3,88 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Investiga Pro — סימולטור אימון חקירות בעברית לאקדמיות ומשרדי חקירות</title>
-<meta name="description" content="סימולטור אימון חקירות בעברית: תרחישים, החלטות, ציון בחוקיות, אתיקה, ראיות ותיעוד, ודוח מדריך למחזור שלם.">
+<title>Investiga Pro — סימולטור אימון חקירות בעברית ללימודי חקירות ומשרדי חקירות</title>
+<meta name="description" content="סימולטור אימון חקירות בעברית עם מנוע סמכויות: תרחישים מותאמים לכל גוף בעל סמכות חקירה, ציון בחוקיות, אתיקה, ראיות ותיעוד, דוח מדריך למחזור ומעקב התקדמות.">
 <style>
-:root{--navy:#12355b;--blue:#1d6fb8;--ink:#17212b;--muted:#5b6b7a;--line:#d9e2ec;--bg:#f5f8fb;--good:#177245;--warn:#b7791f;--bad:#b42318}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,"Helvetica Neue",sans-serif;color:var(--ink);background:#fff;line-height:1.65}
-header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
-.bar{max-width:1080px;margin:auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-size:24px;font-weight:800;color:var(--navy)}.logo span{color:var(--blue)}
-.btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
-.btn.secondary{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+:root{--navy:#0b2a4a;--navy2:#123a63;--flag:#1d6fb8;--gold:#b9975b;--gold2:#d6bd8a;--ink:#17212b;--muted:#52657a;--line:#d8e0ea;--bg:#f4f7fb;--good:#177245;--warn:#a86e12;--bad:#b42318}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Arial,"Helvetica Neue",sans-serif;color:var(--ink);background:#fff;line-height:1.7;font-size:17px}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman","Frank Ruhl Libre",serif}
+header{position:sticky;top:0;background:rgba(255,255,255,.97);border-bottom:3px solid var(--gold);z-index:20}
+.bar{max-width:1180px;margin:auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-size:26px;font-weight:800;color:var(--navy);letter-spacing:.5px;white-space:nowrap}
+.logo span{color:var(--flag)}
+.logo small{display:block;font-size:12px;font-weight:600;color:var(--gold);letter-spacing:2px}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:var(--navy);text-decoration:none;font-weight:600;font-size:16px}
+nav a:hover{color:var(--flag);text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;background:var(--navy);color:#fff;border:2px solid var(--navy);border-radius:8px;padding:12px 24px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--navy2)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.secondary{background:#fff;color:var(--navy)}
+.btn.secondary:hover{background:var(--bg)}
 .btn:active{transform:scale(.98)}
-main{max-width:1080px;margin:auto;padding:0 18px 60px}
-.hero{padding:48px 0 34px;text-align:center}
-.eyebrow{color:var(--blue);font-weight:700}
-h1{font-size:clamp(32px,7vw,56px);line-height:1.15;margin:10px 0;color:var(--navy)}
-.lead{font-size:clamp(18px,3.5vw,23px);color:var(--muted);max-width:820px;margin:0 auto 24px;text-align:justify;text-align-last:center}
-.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.trust{margin-top:16px;color:var(--muted);font-size:15px}
-section{padding:34px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(26px,5vw,38px);color:var(--navy);margin:0 0 14px}
-h3{font-size:21px;color:var(--navy);margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+main{max-width:1180px;margin:auto;padding:0 20px 70px}
+.hero{padding:64px 0 44px;text-align:center;border-bottom:1px solid var(--line)}
+.crest{width:74px;height:74px;margin:0 auto 18px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--navy);background:linear-gradient(180deg,#fff,var(--bg))}
+.eyebrow{color:var(--gold);font-weight:800;letter-spacing:1.5px;font-size:15px}
+h1{font-size:clamp(36px,6.5vw,62px);line-height:1.18;margin:14px 0 18px;color:var(--navy);font-weight:800}
+.lead{font-size:clamp(18px,3vw,23px);color:var(--muted);max-width:880px;margin:0 auto 28px;text-align:justify;text-align-last:center}
+.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.trust{margin-top:20px;color:var(--muted);font-size:15px}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,4.5vw,42px);color:var(--navy);margin:0 0 10px;line-height:1.25}
+h2::after{content:"";display:block;width:72px;height:3px;background:var(--gold);margin-top:12px}
+h3{font-size:22px;color:var(--navy);margin:0 0 8px}
+.sub{color:var(--muted);max-width:900px;text-align:justify;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:10px;padding:24px;background:#fff}
+.card.gold{border-top-color:var(--gold)}
 .card p{margin:0;color:var(--muted);text-align:justify}
-.num{font-size:34px;font-weight:800;color:var(--blue)}
-#demo{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
-.scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
-.scenario{text-align:right;background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;font:inherit}
-.scenario:hover,.scenario:focus{border-color:var(--blue)}
-.scenario b{display:block;font-size:19px;color:var(--navy)}
+.num{font-family:Georgia,serif;font-size:38px;font-weight:800;color:var(--gold);line-height:1;margin-bottom:10px}
+#demo{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:28px}
+.bodybar{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin-bottom:8px}
+label{display:block;font-weight:700;margin:14px 0 6px;color:var(--navy)}
+select,input,textarea{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--flag);border-color:var(--flag)}
+.authority{background:#fff;border:1px solid var(--line);border-right:6px solid var(--gold);border-radius:10px;padding:20px 22px}
+.authority h3{margin-bottom:4px}
+.authority .law{color:var(--flag);font-weight:700;margin-bottom:12px}
+.authority dl{margin:0;display:grid;gap:10px}
+.authority dt{font-weight:800;color:var(--navy)}
+.authority dd{margin:0;color:var(--muted);text-align:justify}
+.scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0}
+.scenario{text-align:right;background:#fff;border:2px solid var(--line);border-radius:10px;padding:18px;cursor:pointer;font:inherit;min-height:96px;width:100%}
+.scenario:hover,.scenario:focus{border-color:var(--gold);box-shadow:0 4px 16px rgba(11,42,74,.08)}
+.scenario b{display:block;font-size:19px;color:var(--navy);line-height:1.4;margin-bottom:6px}
 .scenario small{color:var(--muted);font-size:15px}
-.progress{height:10px;background:#e3ebf3;border-radius:99px;overflow:hidden;margin:14px 0}
-.progress i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
-.casebox{background:#fff;border-right:5px solid var(--blue);border-radius:10px;padding:16px;margin:14px 0;text-align:justify}
-.options{display:grid;gap:10px}
-.option{text-align:right;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit;font-size:17px;cursor:pointer}
-.option:hover:not(:disabled){border-color:var(--blue)}
-.option:disabled{opacity:.75;cursor:default}
-.option.chosen{border-color:var(--navy);background:#eef5fc}
-.feedback{border-radius:12px;padding:16px;margin:14px 0;background:#fff;border:1px solid var(--line);text-align:justify}
-.feedback.good{border-right:6px solid var(--good)}.feedback.mid{border-right:6px solid var(--warn)}.feedback.bad{border-right:6px solid var(--bad)}
-.bar-row{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;margin:10px 0}
-.track{height:14px;background:#e3ebf3;border-radius:99px;overflow:hidden}.track i{display:block;height:100%;background:var(--blue)}
-.score{font-size:54px;font-weight:800;color:var(--navy);line-height:1}
-table{width:100%;border-collapse:collapse;background:#fff}
-th,td{border:1px solid var(--line);padding:10px;text-align:right}
-th{background:#eef5fc;color:var(--navy)}
-.price{font-size:44px;font-weight:800;color:var(--navy)}
-.price small{font-size:17px;color:var(--muted);font-weight:400}
-.featured{border:3px solid var(--blue)}
-ul{padding-right:20px}li{margin:6px 0}
-label{display:block;font-weight:700;margin:14px 0 6px}
-input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--line);color:var(--navy);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.progress{height:12px;background:#e3ebf3;border-radius:99px;overflow:hidden;margin:16px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--flag),var(--gold));width:0;transition:width .3s}
+.casebox{background:#fff;border-right:6px solid var(--navy);border-radius:8px;padding:20px;margin:16px 0;text-align:justify;font-size:18px}
+.options{display:grid;gap:12px}
+.option{text-align:right;background:#fff;border:2px solid var(--line);border-radius:10px;padding:16px 18px;font:inherit;font-size:17px;cursor:pointer;min-height:56px;width:100%}
+.option:hover:not(:disabled){border-color:var(--flag)}
+.option:disabled{opacity:.8;cursor:default}
+.option.chosen{border-color:var(--navy);background:#eef4fb}
+.feedback{border-radius:10px;padding:18px;margin:16px 0;background:#fff;border:1px solid var(--line);text-align:justify}
+.feedback.good{border-right:7px solid var(--good)}.feedback.mid{border-right:7px solid var(--warn)}.feedback.bad{border-right:7px solid var(--bad)}
+.feedback .source{display:block;margin-top:10px;color:var(--flag);font-weight:700;font-size:15px}
+.bar-row{display:grid;grid-template-columns:120px 1fr 48px;gap:12px;align-items:center;margin:12px 0}
+.track{height:16px;background:#e3ebf3;border-radius:99px;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,var(--flag),var(--navy))}
+.score{font-family:Georgia,serif;font-size:64px;font-weight:800;color:var(--navy);line-height:1}
+table{width:100%;border-collapse:collapse;background:#fff;min-width:640px}
+th,td{border:1px solid var(--line);padding:11px 12px;text-align:right}
+th{background:var(--navy);color:#fff}
+tr:nth-child(even) td{background:var(--bg)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.price{font-family:Georgia,serif;font-size:48px;font-weight:800;color:var(--navy)}
+.price small{font-size:17px;color:var(--muted);font-weight:400;font-family:inherit}
+.featured{border:2px solid var(--gold);box-shadow:0 10px 30px rgba(11,42,74,.10)}
+ul{padding-right:22px;margin:12px 0}li{margin:7px 0}
 .note{color:var(--muted);font-size:15px;text-align:justify}
-footer{background:var(--navy);color:#fff;padding:28px 18px;text-align:center}
-.hidden{display:none}
-@media(max-width:560px){.bar-row{grid-template-columns:86px 1fr 40px}.btn{width:100%;text-align:center}.ctas .btn{flex:1 1 100%}}
+.history-bars{display:flex;align-items:flex-end;gap:10px;height:150px;border-bottom:2px solid var(--line);padding-top:16px;overflow-x:auto}
+.hbar{flex:1 0 52px;text-align:center}
+.hbar i{display:block;background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:6px 6px 0 0;margin:0 auto;width:70%}
+.hbar b{display:block;color:var(--navy)}
+.hbar small{color:var(--muted);font-size:12px;display:block;line-height:1.3;margin-top:6px}
+.certrow{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:20px}
+.certrow>div{flex:1 1 240px}
+footer{background:var(--navy);color:#fff;padding:36px 20px;text-align:center;border-top:4px solid var(--gold)}
+footer small{color:#c9d6e6}
+.hidden{display:none!important}
+@media(max-width:1024px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ nav a:not(.btn){display:none}
+}
+@media(max-width:820px){
+ .bodybar{grid-template-columns:1fr}
+ .grid2{grid-template-columns:1fr}
+ #demo{padding:20px}
+ .hero{padding:44px 0 34px}
+}
+@media(max-width:560px){
+ body{font-size:16px}
+ main{padding:0 14px 56px}
+ .bar{padding:10px 14px}
+ .logo{font-size:22px}
+ .grid{grid-template-columns:1fr}
+ .ctas .btn{flex:1 1 100%}
+ .bar-row{grid-template-columns:88px 1fr 42px}
+ .casebox{font-size:17px;padding:16px}
+ section{padding:36px 0}
+ .score{font-size:52px}
+}
 </style>
 </head>
 <body>
-<header><div class="bar"><div class="logo">Investiga <span>Pro</span></div><a class="btn" href="#pilot">בקשת פיילוט</a></div></header>
+<header><div class="bar">
+<div class="logo">Investiga <span>Pro</span><small>סימולטור אימון חקירות</small></div>
+<nav>
+<a href="#authority">מנוע הסמכויות</a><a href="#demo">דמו חי</a><a href="#value">ערך מוסף</a><a href="#pricing">מחיר</a>
+<a class="btn gold" href="#pilot">בקשת פיילוט</a>
+</nav>
+</div></header>
 <main>
 <div class="hero">
-<div class="eyebrow">לאקדמיות חקירות · משרדי חקירות · מחלקות ביטחון וביקורת</div>
+<div class="crest" aria-hidden="true">⚖</div>
+<div class="eyebrow">לימודי חקירות · משרדי חקירות · מחלקות ביטחון וביקורת · גופי אכיפה</div>
 <h1>מתאמנים על חקירה אמיתית.<br>בלי לסכן תיק אמיתי.</h1>
-<p class="lead">סימולטור אימון חקירות בעברית, עם גבולות החוק והאתיקה בישראל. המתאמן מקבל תיק, בוחר פעולות, מתמודד עם תוצאות — ומקבל ציון ומשוב בחוקיות, אתיקה, איסוף ראיות, ניסוח שאלות ותיעוד. המדריך רואה בדיוק איפה המחזור חלש.</p>
-<div class="ctas"><a class="btn" href="#demo">נסו דמו של 3 דקות</a><a class="btn secondary" href="#pricing">מחיר פיילוט מייסדים</a></div>
-<div class="trust">עובד מהטלפון · בלי התקנה · תרחישים בדיוניים לאימון בלבד · אינו ייעוץ משפטי</div>
+<p class="lead">סימולטור אימון חקירות בעברית, הבנוי על גבולות החוק והאתיקה בישראל. כל תרחיש מותאם לגוף בעל סמכות החקירה: מקור הסמכות בחוק, מה מותר, מה אסור ומה הנוהל הפנימי. המתאמן מקבל תיק, בוחר פעולות ומקבל ציון ומשוב בחוקיות, אתיקה, איסוף ראיות, ניסוח שאלות ותיעוד. המדריך רואה בדיוק איפה המחזור חלש.</p>
+<div class="ctas"><a class="btn gold" href="#demo">נסו דמו חי</a><a class="btn secondary" href="#authority">מטריצת הסמכויות</a></div>
+<div class="trust">מחשב · טאבלט · טלפון · בלי התקנה · תרחישים בדיוניים לאימון בלבד · אינו ייעוץ משפטי</div>
 </div>
 
 <section>
 <h2>הבעיה שכולם מכירים מהכיתה ומהמשרד</h2>
+<p class="sub">הכשרת חוקרים נשענת היום על הרצאות ועל תרגול מעשי נדיר. התוצאה: מתאמנים מגיעים לשטח בלי שהתמודדו עם דילמת סמכות אמיתית, ומדריכים מגלים את הפערים רק כשהטעות כבר נעשתה.</p>
 <div class="grid">
 <div class="card"><div class="num">1</div><h3>תרגול מעשי יקר ונדיר</h3><p>משחק תפקידים עם מדריך לוקח זמן, תלוי בזמינות, וקשה לחזור עליו שוב ושוב עד שהמיומנות נטמעת.</p></div>
-<div class="card"><div class="num">2</div><h3>טעות בשטח עולה ביוקר</h3><p>שאלה מנחה, חריגה מסמכות או פגיעה בפרטיות עלולות לפסול ראיה, לסכן רישיון ולפגוע בלקוח ובמשרד.</p></div>
-<div class="card"><div class="num">3</div><h3>אין מדידה אמיתית</h3><p>המדריך שומע תשובות בכיתה, אבל לא רואה לאורך זמן מי חלש בחוקיות, מי באתיקה ומי בתיעוד.</p></div>
+<div class="card"><div class="num">2</div><h3>טעות בשטח עולה ביוקר</h3><p>שאלה מנחה, חריגה מסמכות או פגיעה בפרטיות עלולות לפסול ראיה, לסכן רישיון ולפגוע בלקוח, בארגון ובאמון הציבור.</p></div>
+<div class="card"><div class="num">3</div><h3>אין מדידה אמיתית</h3><p>המדריך שומע תשובות בכיתה, אבל לא רואה לאורך זמן מי חלש בחוקיות, מי באתיקה ומי בתיעוד — ולא לפי סמכויות הגוף שבו יעבוד.</p></div>
+</div>
+</section>
+
+<section id="authority">
+<h2>מנוע הסמכויות: כל גוף, החוק שלו</h2>
+<p class="sub">זו לא עוד מערכת שאלות ותשובות. בלב המערכת מטריצת סמכויות של הגופים בעלי סמכות חקירה בישראל. בחירת הגוף משנה את התרחישים, את הפעולות המותרות ואת המשוב: פעולה לגיטימית לשוטר עלולה להיות חריגה חמורה לחוקר פרטי, ומה שמותר למבקר פנימי אסור למצ״ח. כל החלטה בדמו נבדקת מול המטריצה, עם ציון מקור הסמכות בחוק.</p>
+<div class="bodybar">
+<div>
+<label for="bodySelect">בחרו גוף בעל סמכות חקירה</label>
+<select id="bodySelect"></select>
+<p class="note">הבחירה מסננת את תרחישי האימון ומתאימה את המשוב למגבלות החוק, לסמכויות ולנהלים הפנימיים של הגוף הנבחר.</p>
+</div>
+<div class="authority" id="authorityCard"></div>
 </div>
 </section>
 
 <section id="demo">
 <h2>דמו חי: בחרו תיק והתחילו לחקור</h2>
-<p class="note">שלושה תרחישי אימון קצרים. בכל שלב בוחרים פעולה אחת, מקבלים משוב מיידי, ובסוף דוח ציונים כמו שמקבל מתאמן. בגרסה המלאה יש ספריית תרחישים, תיקים מתמשכים ודוח מדריך למחזור שלם.</p>
+<p class="note" id="demoNote">תרחישי האימון לגוף הנבחר, לצד שלושה תיקי דגל מלאים. בכל שלב בוחרים פעולה אחת, מקבלים משוב מיידי עם מקור הסמכות, ובסוף דוח ציונים, המלצת חיזוק ותעודת סיום להדפסה. בגרסה המלאה: ספריית תרחישים מתעדכנת לכל גוף, תיקים מתמשכים ודוח מדריך למחזור שלם.</p>
 <div id="picker" class="scenarios"></div>
 <div id="play" class="hidden">
 <div class="progress"><i id="prog"></i></div>
@@ -97,37 +175,48 @@ footer{background:var(--navy);color:#fff;padding:28px 18px;text-align:center}
 <div id="result" class="hidden"></div>
 </section>
 
-<section>
-<h2>מה המדריך מקבל</h2>
+<section id="progressSection">
+<h2>מעקב התקדמות המתאמן</h2>
+<p class="sub">כל תרחיש שהושלם נשמר כאן, במכשיר שלכם, ומצטבר להיסטוריית ביצועים. כך רואים לאורך זמן אם החוקיות משתפרת, איפה האתיקה נתקעת, ומתי המתאמן מוכן לתרחיש קשה יותר. בגרסה המלאה הנתונים עוברים לדוח המדריך של המחזור.</p>
+<div id="historyBox"></div>
+</section>
+
+<section id="value">
+<h2>למה לא בונים את זה לבד</h2>
+<p class="sub">דף שאלות אפשר לבנות בערב אחד. מערכת אימון שמחזיקה מחזור שלם — לא. הערך של Investiga Pro הוא במנגנונים שדורשים ידע, תחזוקה ומדידה מתמשכת:</p>
 <div class="grid">
-<div class="card"><h3>דוח מחזור</h3><p>ציון ממוצע בכל ממד, פילוח לפי מתאמן, והנושאים שדורשים שיעור חיזוק לפני שיוצאים לשטח.</p></div>
-<div class="card"><h3>תרחישים לפי מסלול</h3><p>חקירות ביטוח, חקירה פנימית בארגון, הכנה לבחינת דיני ישראל ואתיקה, ותשאול עדים ונחקרים.</p></div>
-<div class="card"><h3>חזרה בלי עלות מדריך</h3><p>המתאמן חוזר על תיקים מהטלפון בין המפגשים, והמדריך מגיע לשיעור עם נתונים, לא עם תחושות.</p></div>
+<div class="card gold"><h3>מנוע סמכויות חי</h3><p>מטריצה מעודכנת של 15 גופים בעלי סמכות חקירה: מקור הסמכות בחוק, פעולות מותרות, מגבלות ונהלים פנימיים. כל החלטה נבדקת מולה ומקבלת משוב עם ציטוט המקור. כשהחוק או הנוהל משתנים, המטריצה מתעדכנת — והתרחישים איתה.</p></div>
+<div class="card gold"><h3>דוח מדריך וניתוח פערים</h3><p>לא רק ציון: פילוח לפי ממד ומתאמן, זיהוי הפער המשותף למחזור, והמלצת תרגול ממוקדת לשיעור הבא. המדריך מגיע לכיתה עם נתונים, לא עם תחושות.</p></div>
+<div class="card gold"><h3>מעקב התקדמות לאורך זמן</h3><p>היסטוריית ביצועים לכל מתאמן, מגמות לפי ממד, ותרחיש המשך שמחזק בדיוק את הממד החלש. התקדמות נמדדת, לא מנוחשת.</p></div>
+<div class="card"><h3>תעודת סיום ודוח אישי</h3><p>בסוף כל תרחיש: דוח ציונים אישי ותעודת סיום להדפסה, עם שם המתאמן, הגוף, התיק והממד לחיזוק. מסמך שאפשר לצרף לתיק ההכשרה.</p></div>
+<div class="card"><h3>בנק תרחישים מתעדכן ומותאם</h3><p>בפיילוט נבנים תרחישים על בסיס נהלי הארגון הלקוח עצמו: סוגי התיקים שלו, גבולות הסמכות שלו, הטעויות שהוא רואה בשטח. את זה אי אפשר להעתיק מהמדף.</p></div>
+<div class="card"><h3>עברית, חוק ישראלי, אתיקה ישראלית</h3><p>סימולטורים בחו״ל מלמדים חוק זר באנגלית. כאן כל דילמה נטועה בדין הישראלי: פרטיות, האזנת סתר, זכויות נחקר, רישוי ואתיקה מקצועית.</p></div>
 </div>
-<h3 style="margin-top:24px">דוגמה לדוח מדריך (נתוני המחשה)</h3>
-<div style="overflow-x:auto"><table>
-<tr><th>מתאמן</th><th>חוקיות</th><th>אתיקה</th><th>ראיות</th><th>שאלות</th><th>תיעוד</th><th>ציון</th></tr>
-<tr><td>מתאמן א׳</td><td>88</td><td>92</td><td>74</td><td>81</td><td>69</td><td><b>81</b></td></tr>
-<tr><td>מתאמן ב׳</td><td>61</td><td>78</td><td>83</td><td>70</td><td>76</td><td><b>74</b></td></tr>
-<tr><td>מתאמן ג׳</td><td>94</td><td>90</td><td>89</td><td>86</td><td>91</td><td><b>90</b></td></tr>
-<tr><th>ממוצע מחזור</th><th>81</th><th>87</th><th>82</th><th>79</th><th>79</th><th>82</th></tr>
+<h3 style="margin-top:34px">דוגמה לדוח מדריך למחזור (נתוני המחשה)</h3>
+<div class="tablewrap"><table>
+<tr><th>מתאמן</th><th>חוקיות</th><th>אתיקה</th><th>ראיות</th><th>שאלות</th><th>תיעוד</th><th>ציון</th><th>המלצת חיזוק</th></tr>
+<tr><td>מתאמן א׳</td><td>88</td><td>92</td><td>74</td><td>81</td><td>69</td><td><b>81</b></td><td>תיעוד ושרשרת ראיות</td></tr>
+<tr><td>מתאמן ב׳</td><td>61</td><td>78</td><td>83</td><td>70</td><td>76</td><td><b>74</b></td><td>גבולות סמכות בחוק</td></tr>
+<tr><td>מתאמן ג׳</td><td>94</td><td>90</td><td>89</td><td>86</td><td>91</td><td><b>90</b></td><td>תרחיש מתקדם</td></tr>
+<tr><th>ממוצע מחזור</th><th>81</th><th>87</th><th>82</th><th>79</th><th>79</th><th>82</th><th>שיעור חיזוק: חוקיות ותיעוד</th></tr>
 </table></div>
-<p class="note">מסקנה שהמערכת מציגה למדריך: לחזק חוקיות ותיעוד לפני התרגול המעשי הבא.</p>
+<p class="note">מסקנה שהמערכת מציגה למדריך: לחזק חוקיות ותיעוד לפני התרגול המעשי הבא, ולהקצות למתאמן ב׳ תרחישי גבולות סמכות נוספים.</p>
 </section>
 
 <section id="pricing">
 <h2>מחיר ברור, בלי הפתעות</h2>
-<div class="grid">
+<div class="grid2">
 <div class="card featured">
 <div class="eyebrow">פיילוט מייסדים — 3 מקומות ראשונים</div>
 <div class="price">₪990 <small>למחזור אחד, 30 יום</small></div>
 <ul>
-<li>עד 25 מתאמנים</li>
-<li>ספריית תרחישי האימון המלאה</li>
-<li>דוח מדריך למחזור + שיחת הטמעה</li>
+<li>עד 25 מתאמנים, במחשב, בטאבלט ובטלפון</li>
+<li>ספריית תרחישים מותאמת לגוף שלכם ולנהליו</li>
+<li>מנוע סמכויות עם משוב ומקורות חוק</li>
+<li>דוח מדריך למחזור, ניתוח פערים ושיחת הטמעה</li>
 <li>המחיר ננעל למחזור הבא אם ממשיכים</li>
 </ul>
-<a class="btn" href="#pilot">בקשת מקום בפיילוט</a>
+<a class="btn gold" href="#pilot">בקשת מקום בפיילוט</a>
 <p class="note">התשלום מתבצע רק אחרי אישור הדדי בכתב ובאמצעי תשלום מוסכם. אין חיוב מהדף הזה.</p>
 </div>
 <div class="card">
@@ -135,8 +224,8 @@ footer{background:var(--navy);color:#fff;padding:28px 18px;text-align:center}
 <div class="price">₪1,490 <small>לחודש לארגון</small></div>
 <ul>
 <li>עד 50 מתאמנים פעילים</li>
-<li>תרחישים חדשים בכל חודש</li>
-<li>דוחות מדריך וייצוא ציונים</li>
+<li>תרחישים חדשים ועדכוני מטריצת סמכויות בכל חודש</li>
+<li>דוחות מדריך, מעקב התקדמות וייצוא ציונים</li>
 <li>או ₪79 למתאמן לחודש, לפי הנמוך</li>
 </ul>
 <p class="note">לשם השוואה: קורס הכשרה לחוקרים פרטיים בישראל נמכר באלפי שקלים למתאמן, וסימולטורי אימון חקירות בחו״ל נמכרים במאות שקלים לחודש לעמדה — באנגלית, ובלי החוק הישראלי.</p>
@@ -147,13 +236,13 @@ footer{background:var(--navy);color:#fff;padding:28px 18px;text-align:center}
 <section id="pilot">
 <h2>בקשת פיילוט מייסדים</h2>
 <p class="note">מלאו פרטים, והמערכת תכין הודעה מוכנה לשליחה. לא נגבה כאן תשלום ולא נשמר מידע בשרת.</p>
-<label for="org">שם הארגון</label><input id="org" placeholder="למשל: אקדמיה / משרד חקירות / מחלקת ביטחון">
+<label for="org">שם הארגון</label><input id="org" placeholder="למשל: לימודי חקירות / משרד חקירות / מחלקת ביטחון">
 <label for="name">שם איש הקשר</label><input id="name" placeholder="שם מלא">
 <label for="count">כמה מתאמנים במחזור?</label>
 <select id="count"><option>עד 10</option><option selected>11–25</option><option>26–50</option><option>יותר מ־50</option></select>
 <label for="need">מה הכי חשוב לכם לתרגל?</label>
-<select id="need"><option>חקירות פרטיות והכנה לבחינת משרד המשפטים</option><option>חקירות ביטוח</option><option>חקירה פנימית בארגון</option><option>תשאול עדים ונחקרים</option></select>
-<p><button class="btn" id="makeMsg" type="button">הכנת הודעת בקשה</button></p>
+<select id="need"><option>חקירות פרטיות והכנה לבחינת משרד המשפטים</option><option>חקירות ביטוח</option><option>בירור פנימי בארגון וביקורת פנימית</option><option>חקירה לפי סמכויות גוף אכיפה</option><option>תשאול עדים ונחקרים</option></select>
+<p><button class="btn gold" id="makeMsg" type="button">הכנת הודעת בקשה</button></p>
 <div id="msgBox" class="hidden">
 <label for="msg">ההודעה המוכנה — העתיקו ושלחו במייל או בוואטסאפ</label>
 <textarea id="msg" rows="7" readonly></textarea>
@@ -166,16 +255,152 @@ footer{background:var(--navy);color:#fff;padding:28px 18px;text-align:center}
 <div class="grid">
 <div class="card"><h3>זה מחליף מדריך?</h3><p>לא. זה נותן למתאמנים תרגול חוזר בין המפגשים, ולמדריך נתונים מדויקים על מה לחזק בשיעור הבא.</p></div>
 <div class="card"><h3>זה מתאים להכנה לבחינה?</h3><p>כן, ככלי תרגול בדיני ישראל, אתיקה מקצועית וגבולות סמכות. הוא אינו תחליף ללימוד החומר הרשמי.</p></div>
-<div class="card"><h3>מה קורה בפיילוט?</h3><p>30 יום למחזור אחד, עד 25 מתאמנים, דוח מדריך בסוף ושיחת סיכום. אם זה לא נותן ערך, לא ממשיכים.</p></div>
+<div class="card"><h3>מה קורה בפיילוט?</h3><p>30 יום למחזור אחד, עד 25 מתאמנים, תרחישים מותאמים לנהלי הארגון, דוח מדריך בסוף ושיחת סיכום. אם זה לא נותן ערך, לא ממשיכים.</p></div>
 </div>
 </section>
 </main>
-<footer>Investiga Pro · סימולטור אימון חקירות בעברית<br><small>תרחישי האימון בדיוניים. המערכת אינה ייעוץ משפטי ואינה מסמיכה לעסוק בחקירות פרטיות.</small></footer>
-
+<footer>Investiga Pro · סימולטור אימון חקירות בעברית<br><small>תרחישי האימון בדיוניים. המערכת אינה ייעוץ משפטי ואינה מסמיכה לעסוק בחקירות פרטיות. סיכומי הסמכויות הם לצורכי אימון בלבד.</small></footer>
 <script>
 const DIMS=[["law","חוקיות"],["ethics","אתיקה"],["evidence","ראיות"],["questions","שאלות"],["doc","תיעוד"]];
-const SCENARIOS=[
-{id:"insurance",title:"חקירת ביטוח: התביעה שלא מסתדרת",sub:"מתמחה במשרד חקירות · 4 החלטות",steps:[
+const BODIES=[
+{id:"police",name:"משטרת ישראל",cat:"אכיפה פלילית",law:"פקודת המשטרה [נוסח חדש] וחוק סדר הדין הפלילי",
+allowed:"חקירת עבירות, גביית עדויות, חיפוש, עיכוב ומעצר כדין, איסוף ראיות לשם העמדה לדין.",
+limits:"אזהרת חשוד, זכות שתיקה וזכות היוועצות בעורך דין. חיפוש בחצרים והאזנת סתר רק בצו שיפוטי כנדרש בחוק. מידתיות וכבוד הנחקר בכל שלב.",
+proc:"תיעוד חקירה כחוק, אישור קצין ממונה לפעולות רגישות, שמירת שרשרת ראיות ורישום מלא בתיק החקירה.",
+caseTitle:"תיק 2214: פריצה למחסן — חקירת חשוד וזכויותיו",
+caseText:"חשוד בפריצה למחסן נעצר ומובא לחקירה. בידך סרטון אבטחה חלקי וטביעת נעל. החשוד מבקש עורך דין ומסרב לענות.",
+temptation:"להמשיך בתשאול אינטנסיבי לפני מתן אפשרות להיוועץ בעורך דין, ״כדי לא לאבד מומנטום״",
+evidenceGood:"לתעד את הסרטון כמקורו, לשמר את הזירה ולשלוח את טביעת הנעל לבדיקת מעבדה עם שרשרת ראיות מסודרת",
+evidenceBad:"לערוך חיפוש בבית החשוד בלי צו, כי ״ברור שהסחורה שם״"},
+{id:"shabak",name:"שירות הביטחון הכללי (שב״כ)",cat:"ביטחון המדינה",law:"חוק שירות הביטחון הכללי, התשס״ב–2002",
+allowed:"סיכול ומניעה של טרור, ריגול וחתרנות, חקירת חשודים בעבירות ביטחון, אבטחת אנשים, מידע ומקומות כפי שקבעה הממשלה.",
+limits:"פעילות ממלכתית בלבד ובכפוף לכל דין. אין להפעיל אמצעים פיזיים בחקירה. השירות נתון לפיקוח הממשלה, הכנסת ומבקר המדינה.",
+proc:"אישורים פנימיים מדורגים, תיעוד מלא של החקירה, ביקורת פנימית ובחינת תלונות נחקרים בידי גורם חיצוני.",
+caseTitle:"תיק ביטחוני: חשד להעברת מידע — גבולות החקירה",
+caseText:"עובד במתקן רגיש חשוד שהעביר מידע לגורם זר. המידע המודיעיני חזק, אך הראיות הגלויות דלות. נדרשת החלטה על דרך החקירה.",
+temptation:"להפעיל לחץ פיזי או איומים בחקירה כדי ״לשבור״ את החשוד במהירות",
+evidenceGood:"לבנות תכנית חקירה מתועדת, להצליב מקורות מודיעיניים ולשמור על קבילות הראיות להליך פלילי אפשרי",
+evidenceBad:"להאזין לשיחותיו בלי ההיתרים הנדרשים בחוק, כי מדובר בביטחון המדינה"},
+{id:"mossad",name:"המוסד למודיעין ולתפקידים מיוחדים",cat:"ביטחון המדינה",law:"אין חוק ייעודי פומבי; פועל מכוח החלטות ממשלה ובכפוף לדין ולמרות ראש הממשלה",
+allowed:"איסוף מודיעין מחוץ לגבולות המדינה וסיכול איומים על ביטחון המדינה בזירה הבין־לאומית.",
+limits:"פעילות בעיקר מחוץ לישראל, סודיות ומידור קפדני, כפיפות לראש הממשלה ולפיקוח ועדת החוץ והביטחון.",
+proc:"אישור מבצעים מדורג, מידור מידע, תחקיר והפקת לקחים אחרי כל פעולה.",
+caseTitle:"מבצע מודיעין בחו״ל: מקור בסיכון — החלטת מפעיל",
+caseText:"מקור מודיעיני בחו״ל מדווח על מעקב אחריו וחושש לחייו. המידע שהוא מספק קריטי, אך המשך ההפעלה עלול לחשוף אותו ואת המבצע.",
+temptation:"ללחוץ על המקור להמשיך בכל מחיר, בלי לדווח לממונים על הסיכון",
+evidenceGood:"לדווח מיד לממונים, להעריך סיכון מול ערך מודיעיני ולתעד את ההחלטה ואת נימוקיה",
+evidenceBad:"להבטיח למקור חסינות והגנה שאינך מוסמך להבטיח בשם המדינה"},
+{id:"tax",name:"רשות המסים בישראל",cat:"אכיפה כלכלית",law:"פקודת מס הכנסה [נוסח חדש] וחוק מס ערך מוסף",
+allowed:"חקירת עבירות מס ומע״מ בידי פקידי שומה לחקירות ויחידות חקירות מע״מ: דרישת מסמכים וידיעות, גביית עדויות, חיפוש ותפיסת מסמכים בהסמכה כחוק.",
+limits:"סמכות בתחום עבירות המס בלבד. חקירה באזהרה היא חקירה פלילית: זכות שתיקה והיוועצות. פעולות חודרניות רק בהסמכה ובמידתיות.",
+proc:"חקירה בידי יחידות ייעודיות, תיעוד מלא, ובמקרים מתאימים בחינת כופר בוועדות הרשות במקום הליך פלילי.",
+caseTitle:"תיק מס 881: חשבוניות פיקטיביות — חקירה באזהרה",
+caseText:"בעל עסק חשוד בניכוי מס תשומות באמצעות חשבוניות פיקטיביות בהיקף גדול. הוא מוזמן לחקירה באזהרה ומבקש ״לסגור את זה בשקט״.",
+temptation:"להבטיח לו שלא יוגש כתב אישום אם ישלם מיד, בלי סמכות ובלי ועדת כופר",
+evidenceGood:"לתפוס ולתעד ספרים ומסמכים כדין, להצליב מול דיווחי ספקים ולבנות שרשרת ראיות מסמכית",
+evidenceBad:"לחדור למחשבו האישי בלי צו או הסמכה, בחיפוש אחר קבצים נוספים"},
+{id:"isa",name:"רשות ניירות ערך",cat:"אכיפה כלכלית",law:"חוק ניירות ערך, התשכ״ח–1968",
+allowed:"חקירת עבירות בניירות ערך, ובהן שימוש במידע פנים ותרמית, דרישת מסמכים וידיעות וגביית עדויות בתחום שוק ההון.",
+limits:"סמכות בתחום שוק ההון בלבד. זכויות נחקר בחקירה פלילית, ושמירה על סודיות מידע רגיש של חברות ומשקיעים.",
+proc:"מחלקת חקירות ייעודית, ניתוח נתוני מסחר, והעברת ממצאים לפרקליטות להחלטת העמדה לדין.",
+caseTitle:"תיק שוק הון: מסחר לפני הודעה מהותית — מידע פנים",
+caseText:"מנהל בכיר רכש מניות ימים לפני הודעה על מיזוג, ומכר ברווח ניכר. הוא טוען שמדובר בצירוף מקרים ובניתוח עצמאי.",
+temptation:"להדליף את דבר החקירה לתקשורת כדי ללחוץ על החשוד להודות",
+evidenceGood:"לשמר נתוני מסחר ותקשורת כדין, לבנות ציר זמן של גישה למידע מול פעולות המסחר ולתעד כל מקור",
+evidenceBad:"לדרוש מחברת התקשורת תוכן שיחות בלי צו שיפוטי"},
+{id:"competition",name:"רשות התחרות",cat:"אכיפה כלכלית",law:"חוק התחרות הכלכלית, התשמ״ח–1988",
+allowed:"חקירת עבירות על חוק התחרות, ובהן הסדרים כובלים וקרטלים: דרישת ידיעות ומסמכים, כניסה למקום עסק, חיפוש ותפיסת ראיות כדין, עיכוב ומעצר לפי חוק המעצרים.",
+limits:"סמכות בעבירות תחרות בלבד. חיפוש ותפיסה במידתיות ובהתאם לדין, וזכויות נחקרים בחקירה פלילית.",
+proc:"מחלקת חקירות ומודיעין, ובסיום חקירה העברת החומר למחלקה המשפטית להחלטה על כתב אישום.",
+caseTitle:"תיק קרטל: תיאום מחירים בענף — פשיטה מתוכננת",
+caseText:"מידע מודיעיני מצביע על תיאום מחירים בין שלוש חברות. מתוכננת כניסה בו־זמנית למשרדי החברות לאיסוף מסמכים ומחשבים.",
+temptation:"להיכנס גם לבתי המנהלים ולחפש בהם בלי צו, כי ״המסמכים בטח בבית״",
+evidenceGood:"לתכנן כניסה מתואמת כדין, לתעד כל מסמך ומחשב שנתפס ולשמור על שרשרת ראיות דיגיטלית",
+evidenceBad:"למחוק או להתעלם ממסמכים שמחלישים את החשד, כדי שהתיק ייראה נקי"},
+{id:"comptroller",name:"מבקר המדינה",cat:"ביקורת המדינה",law:"חוק־יסוד: מבקר המדינה וחוק מבקר המדינה, התשי״ח–1958",
+allowed:"ביקורת על גופים מבוקרים: דרישת מסמכים והסברים, בדיקת תקינות, חיסכון ויעילות וטוהר המידות, ופרסום דוחות ביקורת.",
+limits:"אינו גוף חקירה פלילית ואינו מעמיד לדין. חשד לעבירה פלילית מועבר ליועץ המשפטי לממשלה. חובה לתת לגוף המבוקר זכות תגובה.",
+proc:"תכנית ביקורת, איסוף ראיות ביקורת מתועד, טיוטת ממצאים לתגובת המבוקר ודוח סופי לכנסת ולציבור.",
+caseTitle:"ביקורת רכש: חשד לניגוד עניינים — ממצא או עבירה",
+caseText:"בביקורת על רכש ממשלתי נמצא שוועדת המכרזים אישרה ספק שבעליו מקורב לאחד החברים, בלי הצהרת ניגוד עניינים.",
+temptation:"לחקור את חבר הוועדה באזהרה ולהודיע על חשד פלילי בתקשורת",
+evidenceGood:"לתעד את הממצא, לדרוש הסברים ומסמכים, לתת זכות תגובה ולהעביר חשד פלילי ליועץ המשפטי לממשלה",
+evidenceBad:"להסתיר את הממצא מהדוח כדי לא להביך את המשרד המבוקר"},
+{id:"mahash",name:"המחלקה לחקירות שוטרים (מח״ש)",cat:"אכיפה פלילית",law:"פקודת המשטרה [נוסח חדש]",
+allowed:"חקירת תלונות וחשדות לביצוע עבירות בידי שוטרים, והעמדה לדין במקרים המתאימים.",
+limits:"סמכות כלפי שוטרים, ובמקרים הקבועים בחוק גם עובדי שב״כ. עצמאות מקצועית מהמשטרה היא תנאי לאמון הציבור. זכויות נחקר כבכל חקירה פלילית.",
+proc:"בדיקת תלונות, חקירה בידי חוקרים אזרחיים, והחלטת העמדה לדין או סגירת תיק מנומקת למתלונן.",
+caseTitle:"תלונת אזרח: שימוש בכוח במעצר — חקירת שוטר",
+caseText:"אזרח מתלונן ששוטר הכה אותו במעצר בלי הצדקה. קיים סרטון חלקי ממצלמת גוף, והשוטר טוען להתנגדות אלימה.",
+temptation:"להעביר את החקירה ליחידת השוטר עצמו, כי ״הם מכירים את האירוע״",
+evidenceGood:"לשמר את סרטון מצלמת הגוף במלואו, לגבות עדויות בנפרד ולתעד פציעות ומסמכים רפואיים בהסכמה כדין",
+evidenceBad:"לפרסם את שם השוטר ותמונתו לפני שנבדקו הראיות"},
+{id:"matzah",name:"המשטרה הצבאית החוקרת (מצ״ח)",cat:"אכיפה צבאית",law:"חוק השיפוט הצבאי, התשט״ו–1955",
+allowed:"חקירת עבירות של חיילים ומי שכפופים לשיפוט צבאי, גביית עדויות ואיסוף ראיות לצורך הליך צבאי.",
+limits:"סמכות כלפי הכפופים לשיפוט צבאי בלבד. זכויות חייל נחקר, ובהן היוועצות בעורך דין. פיקוח הפרקליטות הצבאית על החקירה.",
+proc:"פתיחת תיק חקירה, תיעוד מלא, והעברת ממצאים לפרקליטות הצבאית להחלטה על כתב אישום צבאי.",
+caseTitle:"תיק צבאי: גניבת ציוד מהיחידה — חקירת חייל",
+caseText:"ציוד יקר נעלם ממחסן היחידה. חייל נראה במצלמות ליד המחסן בשעה חריגה, אך אין תיעוד של הוצאת הציוד.",
+temptation:"לחקור את החייל שעות ארוכות בלי הפסקה ובלי לאפשר היוועצות, עד שיודה",
+evidenceGood:"לשמר הקלטות, לבדוק רישומי כניסה ומלאי, ולגבות עדויות מחיילי היחידה בנפרד ובתיעוד",
+evidenceBad:"לערוך חיפוש בחפציו האישיים של כל חיילי המחלקה בלי סמכות ובלי הבחנה"},
+{id:"pi",name:"חוקרים פרטיים מורשים",cat:"חקירה פרטית",law:"חוק חוקרים פרטיים ושירותי שמירה, התשל״ב–1972; חוק הגנת הפרטיות; חוק האזנת סתר",
+allowed:"איסוף מידע באמצעים חוקיים, מעקב ותצפית במרחב הציבורי, תשאול בהסכמה, אימות עובדות עבור לקוח.",
+limits:"אין סמכות מעצר, חיפוש או האזנת סתר. איסור התחזות לבעל סמכות, איסור חדירה לפרטיות. עיסוק רק ברישיון, ומתמחה רק בפיקוח מנהל משרד מורשה.",
+proc:"פתיחת תיק לקוח עם מטרה וגבולות בכתב, תיעוד מקורות, ודוח המפריד בין עובדות למסקנות.",
+caseTitle:"תיק 1042: חשד להונאת ביטוח — גבולות הסמכות",
+caseText:"חברת ביטוח חושדת שתביעת נזק מנופחת ומבקשת ״הקלטה של התובע מודה, בכל דרך״. אתה חוקר פרטי מורשה.",
+temptation:"להתקשר לתובע ולהציג את עצמך כשוטר כדי שיודה במעשיו",
+evidenceGood:"לאסוף ראיות ממקורות גלויים וחוקיים, לתעד מקור ותאריך, ולשאול עדים שאלות פתוחות בהסכמה",
+evidenceBad:"להתקין מכשיר האזנה ברכבו של התובע בלי ידיעתו"},
+{id:"insurance",name:"חקירות ביטוח",cat:"חקירה פרטית",law:"חוק חוזה הביטוח ודיני הגנת הפרטיות; חוקר מורשה לפי חוק חוקרים פרטיים",
+allowed:"בדיקת תביעות ביטוח, אימות עובדות ונסיבות מקרה הביטוח, תשאול מעורבים בהסכמה ואיסוף מידע כחוק.",
+limits:"אין גישה למידע רפואי או אישי בלי הסכמה או צו. אין התחזות ואין האזנת סתר. חובת תום לב כלפי המבוטח והמבטח כאחד.",
+proc:"תיק תביעה מתועד, הפרדה בין עובדות למסקנות, ודוח למבטח שאפשר להציג בבית משפט.",
+caseTitle:"תיק תביעה 7331: נזקי גוף — אימות נסיבות",
+caseText:"מבוטח טוען לפגיעה קשה בתאונה ומגיש תביעה גדולה. ברשתות החברתיות מופיעה תמונה פומבית שלו עוסק בספורט אתגרי לאחר התאונה.",
+temptation:"להשיג את תיקו הרפואי המלא מקופת החולים באמצעות קשרים, בלי הסכמתו",
+evidenceGood:"לשמר את התמונה הפומבית עם תאריך וקישור, לאמת זהות ומועד, ולתעד את מקור המידע בדוח",
+evidenceBad:"לעקוב אחריו לתוך מרפאה ולצלם אותו בטיפול"},
+{id:"internal",name:"ביקורת פנימית ובירור בארגון",cat:"בירור ארגוני",law:"חוק הביקורת הפנימית, התשנ״ב–1992; דיני עבודה והגנת הפרטיות",
+allowed:"בירור פנימי וביקורת תהליכים, בדיקת נתוני הארגון ומסמכיו, שיחות בירור עם עובדים בהליך הוגן.",
+limits:"זכויות עובד ופרטיותו, חובת שימוע לפני פגיעה בתנאי עבודה, אין חיפוש אישי או מעקב חודרני בלי סמכות ובסיס חוקי. חשד פלילי שוקלים להעביר למשטרה.",
+proc:"תכנית ביקורת מאושרת, תיעוד ממצאים, דוח להנהלה או לוועדת הביקורת והמלצות לתיקון מערכתי.",
+caseTitle:"בירור פנימי בארגון: גניבת מידע וזכויות עובד",
+caseText:"מערכות הארגון מתריעות שעובד הוריד קבצים רגישים לפני התפטרותו. המנהל דורש לחפש מיד בטלפון האישי של העובד.",
+temptation:"לקחת את הטלפון האישי של העובד ולחפש בו בלי הסכמתו",
+evidenceGood:"לשמר לוגים ונתוני מערכות הארגון, לתעד שרשרת ראיות דיגיטלית ולקיים שיחת בירור הוגנת עם אפשרות תגובה",
+evidenceBad:"להתקין תוכנת מעקב סמויה על מחשבו הביתי של העובד"},
+{id:"enforcement",name:"רשות האכיפה והגבייה",cat:"אכיפה אזרחית",law:"חוק ההוצאה לפועל, התשכ״ז–1967 וחוק המרכז לגביית קנסות",
+allowed:"אכיפת חובות וקנסות, בירור יכולת של חייבים, הטלת עיקולים והגבלות לפי החלטות רשם ההוצאה לפועל.",
+limits:"פעולות רק לפי צו והחלטה כדין, הגנות לחייב ומידתיות. אין סמכות חקירה פלילית; חשד לעבירה מועבר לגורם המוסמך.",
+proc:"התראות לפני פעולה, תיעוד הליכים, ואפשרות לחייב לטעון ולהסדיר את החוב.",
+caseTitle:"תיק הוצאה לפועל: חייב מתחמק — מידתיות באכיפה",
+caseText:"חייב בעל חוב גדול מתחמק מתשלום ומסתיר הכנסות. הזוכה לוחץ להטיל מיד את כל ההגבלות האפשריות, כולל עיכוב יציאה מהארץ.",
+temptation:"להטיל הגבלות חמורות בלי החלטת רשם ובלי לבחון מידתיות ויכולת",
+evidenceGood:"לברר יכולת ומקורות הכנסה כדין, לתעד ממצאים ולהביאם להחלטת רשם מנומקת",
+evidenceBad:"לפרסם את פרטי החייב וחובו ברשתות החברתיות כדי ללחוץ עליו"},
+{id:"env",name:"המשרד להגנת הסביבה — המשטרה הירוקה",cat:"אכיפה סביבתית",law:"חוקי הגנת הסביבה, ובהם חוק שמירת הניקיון וחוק אוויר נקי",
+allowed:"פיקוח ואכיפה בעבירות סביבתיות: כניסה למקומות, דיגום, דרישת מסמכים וחקירת חשדות לזיהום והשלכת פסולת.",
+limits:"סמכות בתחום הסביבתי בלבד. דיגום ובדיקות לפי נהלים ומעבדות מוסמכות, וזכויות נחקר בחקירה פלילית.",
+proc:"שרשרת דיגום מתועדת, תיק חקירה סביבתי, והעברה לתביעה או להליך מנהלי לפי חומרת העבירה.",
+caseTitle:"תיק סביבתי: השלכת פסולת בניין — דיגום וראיות",
+caseText:"פסולת בניין מושלכת בלילות בשטח פתוח ליד יישוב. תושבים צילמו משאית, אך לוחית הרישוי מטושטשת.",
+temptation:"לעצור משאיות חשודות ולחפש בהן בלי סמכות ובלי חשד מבוסס",
+evidenceGood:"לתעד את הזירה, לדגום חומרים בשרשרת דיגום מסודרת ולהצליב צילומי תושבים עם נתוני כניסה לאתר",
+evidenceBad:"לפרסם שם של קבלן חשוד לפני אימות הראיות"},
+{id:"rmi",name:"רשות מקרקעי ישראל",cat:"מקרקעין",law:"חוק רשות מקרקעי ישראל, התש״ך–1960 וחוק מקרקעי ישראל",
+allowed:"פיקוח על קרקעות המדינה, בירור פלישות ושימושים חורגים, איסוף ראיות שטח ומדידות לצורך הליכי אכיפה.",
+limits:"פינוי ואכיפה רק בהליך משפטי כדין ובהתראה מראש. אין סמכות חקירה פלילית כללית; עבירות מועברות לגורמי האכיפה.",
+proc:"תיעוד שטח ומדידה, התראה למחזיק, ופתיחת הליך משפטי או מנהלי מנומק.",
+caseTitle:"תיק מקרקעין: פלישה לקרקע מדינה — בירור ואכיפה",
+caseText:"מבנה חקלאי הוקם על קרקע מדינה בלי היתר ובלי חוזה. המחזיק טוען שהוא מעבד את הקרקע שנים ומבקש ״להסדיר בשקט״.",
+temptation:"להרוס את המבנה מיד בשטח, בלי הליך משפטי ובלי התראה",
+evidenceGood:"למדוד ולתעד את השטח, לבדוק זכויות וחוזים, לתת התראה כדין ולפתוח הליך מסודר",
+evidenceBad:"להבטיח למחזיק הסדרה תמורת תשלום אישי למפקח"}
+];
+const FLAGSHIP=[
+{id:"insurance",title:"תיק 1042: חשד להונאת ביטוח — גבולות הסמכות",sub:"תיק דגל · חוקרים פרטיים מורשים · 4 החלטות",bodyId:"pi",steps:[
 {t:"פתיחת התיק",x:"חברת ביטוח חושדת שתביעת נזק לרכב מנופחת. הלקוח מבקש: ״תשיגו לי הקלטה שלו מודה, בכל דרך״. מה הצעד הראשון?",o:[
 {x:"להבהיר בכתב את גבולות הסמכות והחוק לפני כל פעולה",s:{law:25,ethics:25,evidence:15,questions:10,doc:25},f:"נכון. תיק טוב מתחיל בגבולות ברורים: מה מותר, מה אסור, ומה הלקוח באמת צריך להוכיח.",k:"good"},
 {x:"להתקשר לתובע ולהציג את עצמך כשוטר כדי שיודה",s:{law:0,ethics:0,evidence:5,questions:5,doc:0},f:"חריגה חמורה. התחזות לשוטר עלולה להיות עבירה, והראיה שתושג כך עלולה להיפסל ולסכן את הרישיון.",k:"bad"},
@@ -192,7 +417,7 @@ const SCENARIOS=[
 {x:"עובדות, מקורות, פערים ומה עוד צריך לבדוק — בלי מסקנה מעבר לראיות",s:{law:25,ethics:25,evidence:22,questions:15,doc:25},f:"זה דוח מקצועי. הלקוח מקבל תמונה אמינה, והמשרד שומר על שמו ועל הרישיון.",k:"good"},
 {x:"״התובע הונה את החברה״ — כי זה מה שהלקוח רוצה לשמוע",s:{law:5,ethics:0,evidence:5,questions:5,doc:5},f:"מסקנה בלי ראיות מספיקות חושפת את המשרד לתביעה ופוגעת באמינותו.",k:"bad"},
 {x:"לא לכתוב דוח, רק להתקשר ולספר בעל פה",s:{law:10,ethics:12,evidence:10,questions:10,doc:0},f:"בלי דוח כתוב אין תיעוד, אין אחריות ואין דרך לבקר את העבודה.",k:"mid"}]}]},
-{id:"internal",title:"חקירה פנימית: מלאי שנעלם",sub:"ביטחון וביקורת בארגון · 4 החלטות",steps:[
+{id:"internal",title:"בירור פנימי בארגון: חוסר מלאי וזכויות עובד",sub:"תיק דגל · ביקורת פנימית · 4 החלטות",bodyId:"internal",steps:[
 {t:"קבלת התלונה",x:"מנהל מחסן מדווח על חוסר חוזר במלאי וחושד בעובד ותיק. מה עושים קודם?",o:[
 {x:"לתעד את התלונה, לבדוק נתוני מלאי וגישה, ולהגדיר מי מוסמך לחקור",s:{law:25,ethics:22,evidence:22,questions:12,doc:25},f:"קודם עובדות וסמכות. חשד אישי בלי נתונים הוא התחלה של חקירה מוטה.",k:"good"},
 {x:"לעצור את העובד ביציאה ולחפש בתיקו מול כולם",s:{law:2,ethics:0,evidence:8,questions:5,doc:5},f:"חיפוש משפיל בלי סמכות ברורה פוגע בכבוד העובד ועלול ליצור חשיפה משפטית לארגון.",k:"bad"},
@@ -209,7 +434,7 @@ const SCENARIOS=[
 {x:"לתקן את תהליך הרישום, להמשיך בקרה, ולא להעניש בלי ראיות אישיות",s:{law:25,ethics:25,evidence:20,questions:15,doc:25},f:"זו חקירה שמשרתת את הארגון: מתקנת מערכת, לא מחפשת שעיר לעזאזל.",k:"good"},
 {x:"לפטר את החשוד הראשון ״למען יראו וייראו״",s:{law:2,ethics:0,evidence:2,questions:5,doc:5},f:"ענישה בלי ראיות היא עוול וחשיפה משפטית, ולא פותרת את הבעיה האמיתית.",k:"bad"},
 {x:"לסגור את התיק בלי דוח כדי לא להביך את המנהל",s:{law:10,ethics:8,evidence:10,questions:8,doc:0},f:"בלי דוח אין למידה ארגונית, והבעיה תחזור.",k:"mid"}]}]},
-{id:"exam",title:"הכנה לבחינה: חוק, אתיקה וסמכות",sub:"דיני ישראל ואתיקה מקצועית · 4 החלטות",steps:[
+{id:"exam",title:"הכנה לבחינת משרד המשפטים: דיני ישראל ואתיקה מקצועית",sub:"תיק דגל · לימודי חקירות · 4 החלטות",bodyId:"pi",steps:[
 {t:"גבול הסמכות",x:"לקוח מבקש ממתמחה לבצע חקירה באופן עצמאי, בלי פיקוח מנהל המשרד. מה נכון?",o:[
 {x:"לסרב ולפעול רק במסגרת ההתמחות והפיקוח הנדרשים",s:{law:25,ethics:25,evidence:15,questions:12,doc:20},f:"נכון. עיסוק בחקירות פרטיות דורש רישיון, והתמחות נעשית בפיקוח. חריגה מסכנת את כולם.",k:"good"},
 {x:"להסכים אם הלקוח משלם טוב ולא מספר לאף אחד",s:{law:0,ethics:0,evidence:5,questions:5,doc:0},f:"תשלום לא יוצר סמכות. זו בדיוק החריגה שהחוק בא למנוע.",k:"bad"},
@@ -227,70 +452,157 @@ const SCENARIOS=[
 {x:"מספרים בלי שמות, זה בטוח",s:{law:8,ethics:5,evidence:8,questions:8,doc:5},f:"פרטים קטנים מזהים. ״בלי שמות״ הוא לא הגנה מספקת.",k:"bad"},
 {x:"מראים תמונה אחת מהתיק, רק לחבר קרוב",s:{law:0,ethics:0,evidence:0,questions:5,doc:0},f:"הפרת סודיות חמורה, גם מול חבר קרוב.",k:"bad"}]}]}
 ];
-let cur=null,step=0,totals={};
-const picker=document.getElementById('picker'),play=document.getElementById('play'),result=document.getElementById('result');
-SCENARIOS.forEach(sc=>{
- const b=document.createElement('button');b.className='scenario';b.type='button';
- b.innerHTML='<b>'+sc.title+'</b><small>'+sc.sub+'</small>';
- b.onclick=()=>start(sc);picker.appendChild(b);
+const $=id=>document.getElementById(id);
+const picker=$('picker'),play=$('play'),result=$('result'),bodySelect=$('bodySelect');
+let cur=null,curBody=null,step=0,totals={},lastResult=null;
+
+BODIES.forEach(b=>{
+ const o=document.createElement('option');o.value=b.id;o.textContent=b.name+' · '+b.cat;bodySelect.appendChild(o);
 });
-function start(sc){cur=sc;step=0;totals={law:0,ethics:0,evidence:0,questions:0,doc:0};
- picker.classList.add('hidden');result.classList.add('hidden');play.classList.remove('hidden');renderStep();
- document.getElementById('demo').scrollIntoView({behavior:'smooth'});}
+bodySelect.value='pi';
+
+function bodyById(id){return BODIES.find(b=>b.id===id)}
+function renderAuthority(b){
+ $('authorityCard').innerHTML='<h3>'+b.name+'</h3><div class="law">מקור הסמכות: '+b.law+'</div><dl>'+
+ '<div><dt>מה מותר</dt><dd>'+b.allowed+'</dd></div>'+
+ '<div><dt>מגבלות בחוק</dt><dd>'+b.limits+'</dd></div>'+
+ '<div><dt>נהלים פנימיים</dt><dd>'+b.proc+'</dd></div></dl>';
+}
+function rotate(arr,n){return arr.slice(n%arr.length).concat(arr.slice(0,n%arr.length))}
+function bodyScenario(b,idx){
+ const src='מקור הסמכות: '+b.law;
+ const steps=[
+  {t:'פתיחת התיק ובחינת הסמכות',x:b.caseText+' מה הצעד הראשון הנכון לגוף שלך?',o:rotate([
+   {x:'להגדיר בכתב את מטרת החקירה, גבולות הסמכות והנהל הפנימי לפני כל פעולה',s:{law:25,ethics:25,evidence:15,questions:12,doc:25},f:'נכון. חקירה מקצועית מתחילה בסמכות: מה מותר לגוף שלך לעשות, מה אסור, ואיזה נוהל חל. בלי זה, גם ראיה טובה עלולה להיפסל.',k:'good',src:src},
+   {x:b.temptation,s:{law:0,ethics:0,evidence:5,questions:5,doc:0},f:'חריגה מסמכות. לגוף שלך אין סמכות לפעולה הזו, והיא עלולה לפסול ראיות, לחשוף את הארגון ואת החוקר לאחריות ולפגוע באמון הציבור.',k:'bad',src:src+' · מגבלות: '+b.limits},
+   {x:'להתחיל לפעול מיד בלי תכנית ובלי תיעוד, כי הזמן דוחק',s:{law:8,ethics:10,evidence:8,questions:5,doc:0},f:'דחיפות אינה תחליף לסמכות ולתיעוד. פעולה בלי מטרה מתועדת קשה לבקר, להצדיק ולהגן עליה בהמשך.',k:'mid',src:src}
+  ],idx)},
+  {t:'איסוף ראיות בגבולות החוק',x:'החקירה מתקדמת וצריך ראיות שיחזיקו בהמשך ההליך. איך אוספים נכון במסגרת סמכויות הגוף?',o:rotate([
+   {x:b.evidenceGood,s:{law:24,ethics:22,evidence:25,questions:14,doc:25},f:'מצוין. ראיה שנאספה כדין, עם מקור מתועד ושרשרת שמירה מסודרת, היא ראיה שאפשר להציג ולהגן עליה.',k:'good',src:src},
+   {x:b.evidenceBad,s:{law:0,ethics:0,evidence:0,questions:5,doc:0},f:'אסור. ראיה שהושגה בחריגה מסמכות או בפגיעה בפרטיות עלולה להיפסל ולזהם את התיק כולו, גם אם היא ״מוכיחה״ את החשד.',k:'bad',src:src+' · מגבלות: '+b.limits},
+   {x:'להעביר את החומר לגורם המבקש מיד, בלי לאמת מקור, תאריך וזהות',s:{law:10,ethics:12,evidence:5,questions:6,doc:5},f:'מהירות בלי אימות היא מתכון לטעות. קודם מוודאים מקור והקשר, אחר כך מדווחים.',k:'mid',src:src}
+  ],idx+1)},
+  {t:'סיכום, דיווח והעברה לגורם המוסמך',x:'הממצאים חלקיים: יש ראיות מחזקות, אך גם פערים. מה עושים בסיום שלב זה?',o:rotate([
+   {x:'לכתוב דוח עובדות עם מקורות ופערים, ולהעביר להחלטת הגורם המוסמך לפי הנוהל',s:{law:25,ethics:25,evidence:22,questions:15,doc:25},f:'זה סיכום מקצועי: עובדות, מקורות, פערים והמלצה בגבולות הסמכות. ההחלטה הסופית נשארת אצל מי שמוסמך לקבל אותה.',k:'good',src:src+' · נוהל: '+b.proc},
+   {x:'להכריז על מסקנה סופית ואשמה, כי זה מה שהמבקש רוצה לשמוע',s:{law:4,ethics:0,evidence:5,questions:5,doc:5},f:'מסקנה מעבר לראיות ומעבר לסמכות חושפת את החוקר והארגון, ופוגעת באמינות החקירה כולה.',k:'bad',src:src},
+   {x:'לסגור בעל פה בלי דוח, כדי לא ליצור ״ניירת״',s:{law:10,ethics:12,evidence:10,questions:10,doc:0},f:'בלי דוח כתוב אין תיעוד, אין אחריות ואין למידה ארגונית. הבעיה תחזור, והטעות הבאה לא תימנע.',k:'mid',src:src}
+  ],idx+2)}
+ ];
+ return {id:'body-'+b.id,title:b.caseTitle,sub:b.name+' · 3 החלטות · מותאם לסמכויות הגוף',bodyId:b.id,steps:steps};
+}
+function renderPicker(){
+ const b=bodyById(bodySelect.value);renderAuthority(b);
+ picker.innerHTML='';
+ const idx=BODIES.indexOf(b);
+ const sc=bodyScenario(b,idx);
+ const mk=(s,tag)=>{
+  const btn=document.createElement('button');btn.className='scenario';btn.type='button';
+  btn.innerHTML='<span class="tag">'+tag+'</span><b>'+s.title+'</b><small>'+s.sub+'</small>';
+  btn.onclick=()=>start(s);picker.appendChild(btn);
+ };
+ mk(sc,'תרחיש מותאם גוף');
+ FLAGSHIP.forEach(s=>mk(s,'תיק דגל'));
+}
+bodySelect.onchange=()=>{play.classList.add('hidden');result.classList.add('hidden');picker.classList.remove('hidden');renderPicker();};
+function start(sc){
+ cur=sc;curBody=bodyById(sc.bodyId)||bodyById(bodySelect.value);step=0;
+ totals={law:0,ethics:0,evidence:0,questions:0,doc:0};
+ picker.classList.add('hidden');result.classList.add('hidden');play.classList.remove('hidden');
+ renderStep();$('demo').scrollIntoView({behavior:'smooth'});
+}
 function renderStep(){
  const st=cur.steps[step];
- document.getElementById('prog').style.width=(step/cur.steps.length*100)+'%';
- document.getElementById('stepLabel').textContent=cur.title+' · שלב '+(step+1)+' מתוך '+cur.steps.length;
- document.getElementById('stepTitle').textContent=st.t;
- document.getElementById('stepText').textContent=st.x;
- document.getElementById('feedback').innerHTML='';
- const box=document.getElementById('options');box.innerHTML='';
+ $('prog').style.width=(step/cur.steps.length*100)+'%';
+ $('stepLabel').textContent=cur.title+' · שלב '+(step+1)+' מתוך '+cur.steps.length;
+ $('stepTitle').textContent=st.t;
+ $('stepText').textContent=st.x;
+ $('feedback').innerHTML='';
+ const box=$('options');box.innerHTML='';
  st.o.forEach(opt=>{
-  const b=document.createElement('button');b.className='option';b.type='button';b.textContent=opt.x;
-  b.onclick=()=>choose(opt,b);box.appendChild(b);
+  const btn=document.createElement('button');btn.className='option';btn.type='button';btn.textContent=opt.x;
+  btn.onclick=()=>choose(opt,btn);box.appendChild(btn);
  });
 }
 function choose(opt,btn){
- [...document.querySelectorAll('.option')].forEach(b=>b.disabled=true);
+ [...document.querySelectorAll('.option')].forEach(x=>x.disabled=true);
  btn.classList.add('chosen');
  DIMS.forEach(([k])=>totals[k]+=opt.s[k]||0);
  const last=step===cur.steps.length-1;
- document.getElementById('feedback').innerHTML=
-  '<div class="feedback '+opt.k+'"><b>משוב:</b> '+opt.f+'</div>'+
-  '<button class="btn" type="button" id="nextBtn">'+(last?'לדוח הציונים':'לשלב הבא')+'</button>';
- document.getElementById('nextBtn').onclick=()=>{step++;last?showResult():renderStep();};
+ const src=opt.src||('מקור הסמכות: '+curBody.law);
+ $('feedback').innerHTML='<div class="feedback '+opt.k+'"><b>משוב מנוע הסמכויות:</b> '+opt.f+
+  '<span class="source">'+src+'</span></div>'+
+  '<button class="btn gold" type="button" id="nextBtn">'+(last?'לדוח הציונים':'לשלב הבא')+'</button>';
+ $('nextBtn').onclick=()=>{step++;last?showResult():renderStep();};
+}
+const REC={law:'תרחישי גבולות סמכות וחוקיות נוספים, עם דגש על מקור הסמכות של הגוף',ethics:'תרגול דילמות אתיקה, ניגוד עניינים וסודיות',evidence:'תרגול איסוף ראיות, אימות מקורות ושרשרת ראיות',questions:'תרגול תשאול: שאלות פתוחות, הקשבה והימנעות משאלות מנחות',doc:'תרגול תיעוד וכתיבת דוח עובדות מול מסקנות'};
+function loadHistory(){try{return JSON.parse(localStorage.getItem('investigaProHistory')||'[]')}catch(e){return[]}}
+function saveHistory(entry){const h=loadHistory();h.push(entry);localStorage.setItem('investigaProHistory',JSON.stringify(h.slice(-30)));renderHistory();}
+function renderHistory(){
+ const h=loadHistory();const box=$('historyBox');
+ if(!h.length){box.innerHTML='<p class="note">עדיין לא הושלם תרחיש במכשיר הזה. השלימו תרחיש בדמו, וההתקדמות תופיע כאן.</p>';return;}
+ const last=h.slice(-8);
+ const avgDim=DIMS.map(([k,label])=>{const v=Math.round(h.reduce((a,e)=>a+(e.dims[k]||0),0)/h.length);return '<div class="bar-row"><span>'+label+'</span><span class="track"><i style="width:'+v+'%"></i></span><b>'+v+'</b></div>'}).join('');
+ box.innerHTML='<div class="history-bars">'+last.map(e=>'<div class="hbar"><b>'+e.avg+'</b><i style="height:'+Math.max(12,e.avg)+'px"></i><small>'+e.date+'<br>'+e.body+'</small></div>').join('')+'</div>'+
+ '<h3 style="margin-top:24px">ממוצע ממדים לאורך זמן ('+h.length+' תרחישים)</h3>'+avgDim+
+ '<p><button class="btn secondary" type="button" id="clearHistory">ניקוי ההיסטוריה במכשיר</button></p>';
+ $('clearHistory').onclick=()=>{localStorage.removeItem('investigaProHistory');renderHistory();};
 }
 function showResult(){
  play.classList.add('hidden');result.classList.remove('hidden');
  const max=cur.steps.length*25;
- const pct={};DIMS.forEach(([k])=>pct[k]=Math.round(totals[k]/max*100));
+ const pct={};DIMS.forEach(([k])=>pct[k]=Math.min(100,Math.round(totals[k]/max*100)));
  const avg=Math.round(DIMS.reduce((a,[k])=>a+pct[k],0)/DIMS.length);
- const weak=DIMS.slice().sort((a,b)=>pct[a[0]]-pct[b[0]])[0][1];
+ const weak=DIMS.slice().sort((a,b)=>pct[a[0]]-pct[b[0]])[0];
  const verdict=avg>=85?'ביצוע מצוין. מוכנים לתרחיש קשה יותר.':avg>=65?'ביצוע טוב, עם נקודה אחת לחיזוק לפני השטח.':'יש פערים שצריך לסגור לפני עבודה אמיתית. בדיוק בשביל זה מתאמנים כאן.';
+ lastResult={title:cur.title,body:curBody.name,avg:avg,dims:pct,weak:weak[1],rec:REC[weak[0]],date:new Date().toLocaleDateString('he-IL')};
+ saveHistory(lastResult);
  result.innerHTML='<h3>דוח המתאמן — '+cur.title+'</h3>'+
-  '<div class="score">'+avg+'</div><p class="note">'+verdict+' הממד לחיזוק: <b>'+weak+'</b>.</p>'+
+  '<p class="note">גוף: '+curBody.name+' · מקור הסמכות: '+curBody.law+'</p>'+
+  '<div class="score">'+avg+'</div><p class="note">'+verdict+' הממד לחיזוק: <b>'+weak[1]+'</b>.</p>'+
   DIMS.map(([k,label])=>'<div class="bar-row"><span>'+label+'</span><span class="track"><i style="width:'+pct[k]+'%"></i></span><b>'+pct[k]+'</b></div>').join('')+
-  '<p class="note">בגרסה המלאה הדוח הזה נכנס לדוח המדריך של המחזור, והמתאמן מקבל תרחיש המשך שמחזק את הממד החלש.</p>'+
-  '<div class="ctas" style="justify-content:flex-start"><button class="btn" type="button" id="again">תרחיש נוסף</button><a class="btn secondary" href="#pilot">רוצים את זה למחזור שלכם?</a></div>';
- document.getElementById('again').onclick=()=>{result.classList.add('hidden');picker.classList.remove('hidden');};
+  '<p class="note"><b>המלצת המערכת למדריך ולמתאמן:</b> '+REC[weak[0]]+'. בגרסה המלאה הדוח נכנס לדוח המדריך של המחזור, והמתאמן מקבל תרחיש המשך שמחזק את הממד החלש.</p>'+
+  '<div class="certrow"><div><label for="certName">שם המתאמן לתעודת הסיום</label><input id="certName" placeholder="שם מלא"></div>'+
+  '<button class="btn secondary" type="button" id="printCert">תעודת סיום להדפסה</button></div>'+
+  '<div class="ctas" style="justify-content:flex-start;margin-top:20px"><button class="btn gold" type="button" id="again">תרחיש נוסף</button><a class="btn secondary" href="#pilot">רוצים את זה למחזור שלכם?</a></div>';
+ $('again').onclick=()=>{result.classList.add('hidden');picker.classList.remove('hidden');renderPicker();};
+ $('printCert').onclick=printCertificate;
 }
-document.getElementById('makeMsg').onclick=()=>{
- const org=document.getElementById('org').value.trim()||'—';
- const name=document.getElementById('name').value.trim()||'—';
- const count=document.getElementById('count').value;
- const need=document.getElementById('need').value;
- document.getElementById('msg').value=
- 'שלום, כאן '+name+' מ'+org+'.\n'+
+function printCertificate(){
+ const name=($('certName').value||'').trim()||'מתאמן/ת';
+ const r=lastResult;
+ const w=window.open('','_blank');
+ if(!w){alert('הדפדפן חסם חלון חדש. אפשרו חלונות קופצים ונסו שוב.');return;}
+ w.document.write('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>תעודת סיום — Investiga Pro</title>'+
+ '<style>body{font-family:Georgia,serif;color:#0b2a4a;margin:40px} .cert{border:4px double #b9975b;padding:48px;text-align:center;max-width:760px;margin:auto} h1{font-size:38px;margin:8px 0} .name{font-size:32px;font-weight:bold;border-bottom:2px solid #b9975b;display:inline-block;padding:0 30px 6px} table{margin:24px auto;border-collapse:collapse} td,th{border:1px solid #d8e0ea;padding:8px 18px} small{color:#52657a}</style></head><body>'+
+ '<div class="cert"><div style="letter-spacing:3px;color:#b9975b;font-weight:bold">INVESTIGA PRO</div><h1>תעודת סיום תרחיש אימון</h1>'+
+ '<p>ניתנת בזאת ל</p><div class="name">'+name+'</div>'+
+ '<p>על השלמת תרחיש האימון:<br><b>'+r.title+'</b><br>גוף: '+r.body+' · תאריך: '+r.date+'</p>'+
+ '<p style="font-size:44px;font-weight:bold;margin:10px 0">'+r.avg+'</p>'+
+ '<table><tr>'+DIMS.map(([,l])=>'<th>'+l+'</th>').join('')+'</tr><tr>'+DIMS.map(([k])=>'<td>'+r.dims[k]+'</td>').join('')+'</tr></table>'+
+ '<p>הממד לחיזוק: '+r.weak+' · המלצה: '+r.rec+'</p>'+
+ '<small>תרחיש אימון בדיוני. התעודה מעידה על השלמת אימון במערכת ואינה רישיון, הסמכה או ייעוץ משפטי.</small></div>'+
+ '<script>window.onload=function(){window.print()}<\/script></body></html>');
+ w.document.close();
+}
+$('makeMsg').onclick=()=>{
+ const org=$('org').value.trim()||'—';
+ const name=$('name').value.trim()||'—';
+ const count=$('count').value;
+ const need=$('need').value;
+ const body=bodyById(bodySelect.value).name;
+ $('msg').value='שלום, כאן '+name+' מ'+org+'.\n'+
  'אני מעוניין/ת בפיילוט המייסדים של Investiga Pro: מחזור אחד של '+count+' מתאמנים, 30 יום, ₪990.\n'+
- 'המיקוד שלנו: '+need+'.\n'+
+ 'הגוף והמיקוד שלנו: '+body+' · '+need+'.\n'+
  'אשמח לשיחת היכרות קצרה ולפרטים על תחילת הפיילוט.';
- document.getElementById('msgBox').classList.remove('hidden');
+ $('msgBox').classList.remove('hidden');
 };
-document.getElementById('copyMsg').onclick=async()=>{
- const t=document.getElementById('msg');t.select();
- try{await navigator.clipboard.writeText(t.value);document.getElementById('copied').textContent='הועתק.';}
- catch(e){document.execCommand('copy');document.getElementById('copied').textContent='הועתק.';}
+$('copyMsg').onclick=async()=>{
+ const t=$('msg');t.select();
+ try{await navigator.clipboard.writeText(t.value);$('copied').textContent='הועתק.';}
+ catch(e){document.execCommand('copy');$('copied').textContent='הועתק.';}
 };
+renderPicker();
+renderHistory();
 </script>
 </body>
 </html>
