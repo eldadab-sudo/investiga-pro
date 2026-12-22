@@ -126,6 +126,58 @@ footer small{color:#c9d6e6}
  .score{font-size:54px}
  .hero{outline-offset:3px}
 }
+
+/* Palette: navy, silver, white, sky, brown, mint */
+:root{--navy:#071f3d;--navy2:#0d3566;--flag:#2e7fc2;--gold:#8a5a33;--gold2:#c0c8d2;--silver:#c0c8d2;--silver2:#e8edf2;--sky:#7fc4e8;--skybg:#e3f2fb;--brown:#7a5230;--brown2:#a67c52;--mint:#57d9ae;--mintbg:#dcf7ec;--ink:#12202f;--muted:#43566a;--line:#c3d2e0;--paper:#ffffff;--bg:#eef5fa;--good:#0d7a55;--warn:#96600f}
+body{background:linear-gradient(180deg,#fff 0,#eef5fa 420px,#fff 900px)}
+.flagbar{height:10px;background:linear-gradient(90deg,var(--navy) 0 34%,var(--sky) 34% 55%,var(--silver) 55% 72%,var(--mint) 72% 88%,var(--brown2) 88% 100%)}
+header{background:rgba(255,255,255,.97);box-shadow:0 3px 0 -1px var(--silver)}
+.logo small{color:var(--brown)}
+.btn{background:var(--navy);border-color:var(--navy);border-radius:10px;box-shadow:0 6px 16px rgba(7,31,61,.18)}
+.btn:hover{background:var(--navy2)}
+.btn.gold{background:linear-gradient(135deg,var(--mint),#a9ecd4);border-color:#3fbf97;color:var(--navy);box-shadow:0 6px 16px rgba(87,217,174,.35)}
+.btn.gold:hover{background:linear-gradient(135deg,#a9ecd4,var(--mint))}
+.btn.secondary{background:#fff;border-color:var(--sky);color:var(--navy);box-shadow:none}
+.btn.secondary:hover{background:var(--skybg)}
+.hero{background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 58%,#14507e 100%);border:1px solid var(--navy);border-top:5px solid var(--mint);outline:1px solid var(--silver);border-radius:18px;color:#fff;box-shadow:0 24px 50px rgba(7,31,61,.25)}
+.hero h1{color:#fff}
+.hero .lead{color:#dcecf7}
+.hero .masthead{color:var(--sky)}
+.hero .eyebrow{color:var(--mint)}
+.hero .trust{color:var(--silver2);border-top-color:rgba(192,200,210,.45)}
+.crest{border-color:var(--silver);outline-color:var(--sky);color:var(--navy);background:linear-gradient(145deg,#fff,var(--silver2))}
+h2::before{color:var(--brown)}
+h2::after{border-top:3px solid var(--mint);width:110px}
+.card{border-radius:14px;border-top:4px solid var(--sky);box-shadow:0 8px 22px rgba(7,31,61,.07)}
+.card.gold{border-top-color:var(--brown2)}
+.card:nth-child(3n+2){border-top-color:var(--mint)}
+.num{color:var(--brown)}
+#demo{border-radius:16px;border-top:5px solid var(--sky);box-shadow:0 14px 34px rgba(7,31,61,.10);background:linear-gradient(180deg,#fff,var(--skybg) 160%)}
+select,input,textarea{border-radius:10px;border-color:var(--silver)}
+.authority{border-radius:14px;border-right:6px solid var(--brown2);background:linear-gradient(180deg,#fff,#fbf7f1)}
+.authority .law{color:var(--flag)}
+.scenario{border-radius:14px;box-shadow:0 6px 16px rgba(7,31,61,.06)}
+.scenario:hover,.scenario:focus{border-color:var(--mint);outline-color:var(--sky)}
+.tag{background:var(--mintbg);border-color:var(--mint);color:#075c40;border-radius:999px}
+.progress{background:var(--silver2);border-radius:999px}
+.progress i{background:linear-gradient(90deg,var(--sky),var(--mint))}
+.casebox{border-radius:14px;border-right:6px solid var(--navy);background:linear-gradient(180deg,#fff,var(--skybg))}
+.option{border-radius:12px}
+.option:hover:not(:disabled){border-color:var(--sky);background:var(--skybg)}
+.option.chosen{border-color:var(--mint);background:var(--mintbg);outline-color:var(--mint)}
+.feedback{border-radius:12px}
+.feedback.good{border-right-color:var(--mint);background:var(--mintbg)}
+.feedback.mid{border-right-color:var(--brown2);background:#fbf3ea}
+.track{background:var(--silver2);border-radius:999px}
+.track i{background:linear-gradient(90deg,var(--navy),var(--sky))}
+th{background:var(--navy)}
+tr:nth-child(even) td{background:var(--skybg)}
+.tablewrap{border-radius:12px}
+.featured{border:2px solid var(--mint);outline:1px solid var(--silver);border-radius:14px;background:linear-gradient(180deg,#fff,var(--mintbg))}
+.price{color:var(--navy)}
+.hbar i{background:linear-gradient(180deg,var(--sky),var(--navy));border-radius:6px 6px 0 0}
+footer{background:linear-gradient(150deg,var(--navy),var(--navy2));border-top:5px solid var(--brown2)}
+footer small{color:var(--silver2)}
 </style>
 </head>
 <body>
