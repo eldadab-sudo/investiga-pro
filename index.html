@@ -644,7 +644,14 @@ function printCertificate(){
  const w=window.open('','_blank');
  if(!w){alert('הדפדפן חסם חלון חדש. אפשרו חלונות קופצים ונסו שוב.');return;}
  w.document.write('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>תעודת סיום — Investiga Pro</title>'+
- '<style>body{font-family:Frank Ruhl Libre,Georgia,serif;color:#0a2547;margin:40px} .cert{border:4px double #b9975b;padding:48px;text-align:center;max-width:760px;margin:auto} h1{font-size:38px;margin:8px 0} .name{font-size:32px;font-weight:bold;border-bottom:2px solid #b9975b;display:inline-block;padding:0 30px 6px} table{margin:24px auto;border-collapse:collapse} td,th{border:1px solid #d8e0ea;padding:8px 18px} small{color:#52657a}</style></head><body>'+
+ '<style>body{font-family:Frank Ruhl Libre,Georgia,serif;color:#0a2547;margin:40px} .cert{border:4px double #b9975b;padding:48px;text-align:center;max-width:760px;margin:auto} h1{font-size:38px;margin:8px 0} .name{font-size:32px;font-weight:bold;border-bottom:2px solid #b9975b;display:inline-block;padding:0 30px 6px} table{margin:24px auto;border-collapse:collapse} td,th{border:1px solid #d8e0ea;padding:8px 18px} small{color:#52657a}
+/* רספונסיביות לכל מכשיר */
+html,body{overflow-x:hidden;max-width:100%}
+img,video,iframe{max-width:100%;height:auto}
+button,a.btn,.btn{min-height:44px}
+*{box-sizing:border-box}
+@media(max-width:430px){body{font-size:16px}}
+</style></head><body>'+
  '<div class="cert"><div style="letter-spacing:3px;color:#b9975b;font-weight:bold">INVESTIGA PRO</div><h1>תעודת סיום תרחיש אימון</h1>'+
  '<p>ניתנת בזאת ל</p><div class="name">'+name+'</div>'+
  '<p>על השלמת תרחיש האימון:<br><b>'+r.title+'</b><br>גוף: '+r.body+' · תאריך: '+r.date+'</p>'+
