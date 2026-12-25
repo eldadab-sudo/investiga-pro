@@ -604,8 +604,8 @@ function choose(opt,btn){
  $('nextBtn').onclick=()=>{step++;last?showResult():renderStep();};
 }
 const REC={law:'תרחישי גבולות סמכות וחוקיות נוספים, עם דגש על מקור הסמכות של הגוף',ethics:'תרגול דילמות אתיקה, ניגוד עניינים וסודיות',evidence:'תרגול איסוף ראיות, אימות מקורות ושרשרת ראיות',questions:'תרגול תשאול: שאלות פתוחות, הקשבה והימנעות משאלות מנחות',doc:'תרגול תיעוד וכתיבת דוח עובדות מול מסקנות'};
-function loadHistory(){try{return JSON.parse(localStorage.getItem('investigaProHistory')||'[]')}catch(e){return[]}}
-function saveHistory(entry){const h=loadHistory();h.push(entry);localStorage.setItem('investigaProHistory',JSON.stringify(h.slice(-30)));renderHistory();}
+function loadHistory(){try{const h=JSON.parse(localStorage.getItem('investigaProHistory')||'[]');return Array.isArray(h)?h.filter(e=>e&&e.dims&&typeof e.avg==='number'):[]}catch(e){return[]}}
+function saveHistory(entry){const h=loadHistory();h.push(entry);try{localStorage.setItem('investigaProHistory',JSON.stringify(h.slice(-30)));}catch(e){}renderHistory();}
 function renderHistory(){
  const h=loadHistory();const box=$('historyBox');
  if(!h.length){box.innerHTML='<p class="note">עדיין לא הושלם תרחיש במכשיר הזה. השלימו תרחיש בדמו, וההתקדמות תופיע כאן.</p>';return;}
@@ -614,7 +614,7 @@ function renderHistory(){
  box.innerHTML='<div class="history-bars">'+last.map(e=>'<div class="hbar"><b>'+e.avg+'</b><i style="height:'+Math.max(12,e.avg)+'px"></i><small>'+e.date+'<br>'+e.body+'</small></div>').join('')+'</div>'+
  '<h3 style="margin-top:24px">ממוצע ממדים לאורך זמן ('+h.length+' תרחישים)</h3>'+avgDim+
  '<p><button class="btn secondary" type="button" id="clearHistory">ניקוי ההיסטוריה במכשיר</button></p>';
- $('clearHistory').onclick=()=>{localStorage.removeItem('investigaProHistory');renderHistory();};
+ $('clearHistory').onclick=()=>{try{localStorage.removeItem('investigaProHistory');}catch(e){}renderHistory();};
 }
 function showResult(){
  play.classList.add('hidden');result.classList.remove('hidden');
@@ -637,8 +637,10 @@ function showResult(){
  $('printCert').onclick=printCertificate;
 }
 function printCertificate(){
- const name=($('certName').value||'').trim()||'מתאמן/ת';
- const r=lastResult;
+ if(!lastResult)return;
+ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const name=esc(($('certName').value||'').trim()||'מתאמן/ת');
+ const r=Object.assign({},lastResult,{title:esc(lastResult.title),body:esc(lastResult.body),date:esc(lastResult.date),weak:esc(lastResult.weak),rec:esc(lastResult.rec)});
  const w=window.open('','_blank');
  if(!w){alert('הדפדפן חסם חלון חדש. אפשרו חלונות קופצים ונסו שוב.');return;}
  w.document.write('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>תעודת סיום — Investiga Pro</title>'+
@@ -658,7 +660,7 @@ function buildPilotMessage(){
  const name=$('name').value.trim();
  const count=$('count').value;
  const need=$('need').value;
- const body=bodyById(bodySelect.value).name;
+ const body=(bodyById(bodySelect.value)||BODIES[0]).name;
  const big=(count==='26–50'||count==='יותר מ־50');
  const intro=(name||org)
   ? 'שלום, כאן '+(name||'איש/אשת קשר')+(org?' מ'+org:'')+'.\n'
@@ -684,12 +686,14 @@ updateSendLinks();
 $('makeMsg').onclick=()=>{
  updateSendLinks();
  $('msgBox').classList.remove('hidden');
+ $('msgBox').scrollIntoView({behavior:'smooth',block:'center'});
 };
 $('copyMsg').onclick=async()=>{
  updateSendLinks();
+ $('msgBox').classList.remove('hidden');
  const t=$('msg');t.select();
  try{await navigator.clipboard.writeText(t.value);$('copied').textContent='הועתק.';}
- catch(e){document.execCommand('copy');$('copied').textContent='הועתק.';}
+ catch(e){let ok=false;try{ok=document.execCommand('copy');}catch(_){}$('copied').textContent=ok?'הועתק.':'סמנו את הטקסט והעתיקו ידנית.';}
 };
 renderPicker();
 renderHistory();
